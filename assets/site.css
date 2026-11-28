@@ -254,7 +254,7 @@ body.fly-on .flyer {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(calc(var(--bob, 1) * -14px)); }
 }
-body.fly-on .app-grid:not(.icons-landed) .app-icon { visibility: hidden; }
+body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidden; }
 
 /* ---------- Sections ---------- */
 .section { padding: 56px 0; scroll-margin-top: 64px; }

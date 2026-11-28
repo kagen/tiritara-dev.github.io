@@ -45,7 +45,7 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
     var(--navy);
   display: flex; flex-direction: column; align-items: center; padding: 9mm 7mm 8mm;
 }
-.cloud { position: relative; width: 74mm; height: 104mm; }
+.cloud { position: relative; width: 74mm; height: 120mm; }
 .cloud .float { position: absolute; border-radius: 24%; box-shadow: 0 1.5mm 3mm rgba(0,0,0,.45); border: .2mm solid rgba(255,255,255,.12); }
 .cloud .logo-box {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
@@ -82,22 +82,15 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
 .stat b { display: block; font-family: "Avenir Next", sans-serif; font-weight: 700; font-size: 17pt; line-height: 1.1;
   background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; color: transparent; }
 .stat span { font-size: 7pt; color: var(--muted); }
-.points { list-style: none; display: grid; gap: 3mm; }
-.points li { padding-left: 4.5mm; position: relative; font-size: 7.8pt; color: var(--muted); }
-.points li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2mm; height: 2mm; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-.points b { display: block; color: var(--ink); font-size: 8.6pt; }
 
 /* ---- アプリ一覧 ---- */
 .list { list-style: none; display: grid; gap: 2.6mm; }
-.list.roomy { gap: 5.2mm; }
 .app { display: flex; gap: 3mm; align-items: center; }
 .app img { width: 11.5mm; height: 11.5mm; border-radius: 2.8mm; border: .2mm solid var(--line); flex: none; }
 .name { font-weight: 700; font-size: 8.6pt; line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 1mm; }
 .tag { font-size: 7.1pt; color: var(--muted); line-height: 1.5; }
 .pf { font-family: "Avenir Next", sans-serif; font-weight: 600; font-size: 5.6pt; letter-spacing: .02em; color: var(--accent);
   border: .2mm solid #c8d6f6; border-radius: 1mm; padding: 0 1mm; line-height: 1.6; }
-.section-gap { margin-top: 6mm; }
 .webs { list-style: none; display: grid; gap: 2.5mm; }
 .web { background: var(--soft); border-radius: 2.5mm; padding: 2.8mm 3.5mm; }
 .web .url { font-family: "Avenir Next", sans-serif; font-size: 6.8pt; color: var(--accent); margin-top: .5mm; }
@@ -126,15 +119,19 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
     <div class="rule"></div>
     <p class="body">tiritara.dev は、Android・iOS アプリと Web サービスを個人で企画・開発しています。毎日のちょっとした不便をなくすツールから、気軽に遊べるゲーム、お店や会社で使える業務システムまで。使う人がちょっと笑顔になれるものづくりを目指しています。</p>
     <div class="stats">
-      <div class="stat"><b>18</b><span>公開中のアプリ</span></div>
+      <div class="stat"><b>24</b><span>公開中のアプリ</span></div>
       <div class="stat"><b>2</b><span>Web サービス</span></div>
-      <div class="stat"><b>18</b><span>Android</span></div>
-      <div class="stat"><b>13</b><span>iOS</span></div>
+      <div class="stat"><b>23</b><span>Android</span></div>
+      <div class="stat"><b>18</b><span>iOS</span></div>
     </div>
-    <ul class="points">
-      <li><b>暮らしを少し便利に</b>買い物リスト、乗り過ごし防止、六曜カレンダー、ガーデニング記録など。</li>
-      <li><b>すきま時間に遊べるゲーム</b>アーケード、ボードゲーム、カードゲーム、脳トレパズル。</li>
-      <li><b>Web サービス・業務システム</b>オンライン絵馬や、QR コードで打刻する勤怠システム。</li>
+    <p class="eyebrow">Web</p>
+    <h2>Web サービス</h2>
+    <div class="rule"></div>
+    <ul class="webs">
+<li class="web"><p class="name">絵馬掛け</p><p class="tag">ことしの抱負を、オンラインの絵馬に</p>
+<p class="url">emakake.web.app</p></li>
+<li class="web"><p class="name">QR勤怠</p><p class="tag">QRコードをかざすだけの勤怠打刻システム</p>
+<p class="url">導入のご相談を承ります</p></li>
     </ul>
   </div>
 
@@ -154,24 +151,30 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
   <div class="panel cover">
     <div class="cover-card">
       <div class="cloud">
-        <img class="float" src="../assets/apps/redsheet/icon.webp" alt="" style="left:51.2mm;top:71.7mm;width:14mm;height:14mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/dazen/icon.webp" alt="" style="left:56.5mm;top:1.3mm;width:11mm;height:11mm;transform:rotate(6deg)">
-<img class="float" src="../assets/apps/train-alarm/icon.webp" alt="" style="left:2.7mm;top:29.9mm;width:12mm;height:12mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/kattalyst/icon.webp" alt="" style="left:8.0mm;top:77.4mm;width:10mm;height:10mm;transform:rotate(6deg)">
-<img class="float" src="../assets/apps/rosanauts/icon.webp" alt="" style="left:31.2mm;top:4.6mm;width:13mm;height:13mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/rokuyou-calendar/icon.webp" alt="" style="left:61.6mm;top:53.0mm;width:11mm;height:11mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/soundbtn/icon.webp" alt="" style="left:24.8mm;top:71.4mm;width:14mm;height:14mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/bear-alert/icon.webp" alt="" style="left:35.9mm;top:90.0mm;width:10mm;height:10mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/lenticular/icon.webp" alt="" style="left:59.0mm;top:19.4mm;width:12mm;height:12mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/liferec/icon.webp" alt="" style="left:35.1mm;top:21.1mm;width:11mm;height:11mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/minnanoichiji/icon.webp" alt="" style="left:18.1mm;top:17.2mm;width:13mm;height:13mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/tenkeirin/icon.webp" alt="" style="left:1.3mm;top:11.5mm;width:10mm;height:10mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/lazerfloor/icon.webp" alt="" style="left:2.2mm;top:90.7mm;width:12mm;height:12mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/square-drawing/icon.webp" alt="" style="left:2.4mm;top:54.6mm;width:11mm;height:11mm;transform:rotate(-9deg)">
-<img class="float" src="../assets/apps/flightchess/icon.webp" alt="" style="left:11.9mm;top:2.8mm;width:10mm;height:10mm;transform:rotate(6deg)">
-<img class="float" src="../assets/apps/runfast/icon.webp" alt="" style="left:17.9mm;top:88.6mm;width:13mm;height:13mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/24-points/icon.webp" alt="" style="left:54.6mm;top:90.8mm;width:11mm;height:11mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/chinese-chess/icon.webp" alt="" style="left:58.1mm;top:35.2mm;width:14mm;height:14mm;transform:rotate(-6deg)">
+        <img class="float" src="../assets/apps/beautifuldays/icon.webp" alt="" style="left:9.4mm;top:91.8mm;width:13mm;height:13mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/nekogaippai/icon.png" alt="" style="left:1.4mm;top:55.3mm;width:10mm;height:10mm;transform:rotate(6deg)">
+<img class="float" src="../assets/apps/redsheet/icon.webp" alt="" style="left:55.7mm;top:9.7mm;width:11mm;height:11mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/dazen/icon.webp" alt="" style="left:3.5mm;top:42.3mm;width:9mm;height:9mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/train-alarm/icon.webp" alt="" style="left:15.4mm;top:12.9mm;width:12mm;height:12mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/kattalyst/icon.webp" alt="" style="left:32.4mm;top:100.8mm;width:10mm;height:10mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/rosanauts/icon.webp" alt="" style="left:35.8mm;top:82.1mm;width:13mm;height:13mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/rokuyou-calendar/icon.webp" alt="" style="left:38.6mm;top:14.1mm;width:9mm;height:9mm;transform:rotate(-4deg)">
+<img class="float" src="../assets/apps/soundbtn/icon.webp" alt="" style="left:17.4mm;top:107.4mm;width:11mm;height:11mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/bear-alert/icon.webp" alt="" style="left:27.9mm;top:24.1mm;width:10mm;height:10mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/lenticular/icon.webp" alt="" style="left:43.5mm;top:27.4mm;width:12mm;height:12mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/liferec/icon.webp" alt="" style="left:4.1mm;top:107.4mm;width:9mm;height:9mm;transform:rotate(6deg)">
+<img class="float" src="../assets/apps/minnanoichiji/icon.webp" alt="" style="left:58.9mm;top:64.6mm;width:13mm;height:13mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/tenkeirin/icon.webp" alt="" style="left:1.7mm;top:7.6mm;width:10mm;height:10mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/kotodama-quest/icon.webp" alt="" style="left:61.1mm;top:90.0mm;width:11mm;height:11mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/mahjong/icon.webp" alt="" style="left:60.2mm;top:107.5mm;width:9mm;height:9mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/iro-no-takumi/icon.webp" alt="" style="left:1.8mm;top:73.5mm;width:12mm;height:12mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/gacchan-train/icon.webp" alt="" style="left:60.5mm;top:43.9mm;width:10mm;height:10mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/lazerfloor/icon.webp" alt="" style="left:4.5mm;top:26.0mm;width:13mm;height:13mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/square-drawing/icon.webp" alt="" style="left:47.6mm;top:97.3mm;width:9mm;height:9mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/flightchess/icon.webp" alt="" style="left:19.5mm;top:79.6mm;width:11mm;height:11mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/runfast/icon.webp" alt="" style="left:62.7mm;top:26.4mm;width:10mm;height:10mm;transform:rotate(6deg)">
+<img class="float" src="../assets/apps/24-points/icon.webp" alt="" style="left:26.6mm;top:1.5mm;width:12mm;height:12mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/chinese-chess/icon.webp" alt="" style="left:53.2mm;top:79.9mm;width:9mm;height:9mm;transform:rotate(-6deg)">
         <div class="logo-box"><div class="mark"></div></div>
       </div>
       <h1 class="en">tiritara.dev</h1>
@@ -182,14 +185,20 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
   <span class="fold" style="left:97mm"></span><span class="fold" style="left:197mm"></span>
 </section>
 
-<!-- 内側（2ページ目）: 暮らし・ツール | ゲーム・Web | おすすめ -->
+<!-- 内側（2ページ目）: 暮らし・ツール | ゲーム | おすすめ -->
 <section class="sheet inside">
   <div class="panel">
     <p class="eyebrow">Apps</p>
     <h2>暮らし・ツールのアプリ</h2>
     <div class="rule"></div>
-    <ul class="list roomy">
+    <ul class="list">
 <li class="app">
+  <img src="../assets/apps/beautifuldays/icon.webp" alt="">
+  <div><p class="name">日々是 Beautiful Days<span class="pf">Android</span></p><p class="tag">1日1枚の写真で綴る、カレンダー日記</p></div>
+</li><li class="app">
+  <img src="../assets/apps/nekogaippai/icon.png" alt="">
+  <div><p class="name">ねこがいっぱい<span class="pf">iOS</span></p><p class="tag">3匹の猫が画面の中でくつろぐ、癒やしアプリ</p></div>
+</li><li class="app">
   <img src="../assets/apps/redsheet/icon.webp" alt="">
   <div><p class="name">赤シート<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">教材に重ねて答えを隠す、スマホの赤下敷き</p></div>
 </li><li class="app">
@@ -226,6 +235,18 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
     <div class="rule"></div>
     <ul class="list">
 <li class="app">
+  <img src="../assets/apps/kotodama-quest/icon.webp" alt="">
+  <div><p class="name">コトダマクエスト<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">マイクに叫んだ言葉が技になる、レトロRPG</p></div>
+</li><li class="app">
+  <img src="../assets/apps/mahjong/icon.webp" alt="">
+  <div><p class="name">ロン！俺雀荘<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">縦画面・片手で遊べる、4人打ちリーチ麻雀</p></div>
+</li><li class="app">
+  <img src="../assets/apps/iro-no-takumi/icon.webp" alt="">
+  <div><p class="name">色の匠<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">絵の具を混ぜて目標の色をつくる、調色パズル</p></div>
+</li><li class="app">
+  <img src="../assets/apps/gacchan-train/icon.webp" alt="">
+  <div><p class="name">がっちゃんトレイン<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">同じ色の電車をくっつけて消す、電車パズル</p></div>
+</li><li class="app">
   <img src="../assets/apps/lazerfloor/icon.webp" alt="">
   <div><p class="name">Lazerfloor<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">走って跳んでレーザーをかわす、ネオンのアーケード</p></div>
 </li><li class="app">
@@ -244,16 +265,6 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
   <img src="../assets/apps/chinese-chess/icon.webp" alt="">
   <div><p class="name">AI中国象棋<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">AIと対局できる、シンプルな中国象棋</p></div>
 </li>
-    </ul>
-    <div class="section-gap"></div>
-    <p class="eyebrow">Web</p>
-    <h2>Web サービス</h2>
-    <div class="rule"></div>
-    <ul class="webs">
-<li class="web"><p class="name">絵馬掛け</p><p class="tag">ことしの抱負を、オンラインの絵馬に</p>
-<p class="url">emakake.web.app</p></li>
-<li class="web"><p class="name">QR勤怠</p><p class="tag">QRコードをかざすだけの勤怠打刻システム</p>
-<p class="url">導入のご相談を承ります</p></li>
     </ul>
   </div>
 

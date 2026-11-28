@@ -1,6 +1,22 @@
 {
   "apps": [
     {
+      "slug": "beautifuldays",
+      "name": "日々是 Beautiful Days",
+      "tagline": "1日1枚の写真で綴る、カレンダー日記",
+      "genre": "life",
+      "category": "写真・日記",
+      "play": "com.tiritara.beautifuldays"
+    },
+    {
+      "slug": "nekogaippai",
+      "name": "ねこがいっぱい",
+      "tagline": "3匹の猫が画面の中でくつろぐ、癒やしアプリ",
+      "genre": "life",
+      "category": "エンタメ",
+      "ios": "6834853883"
+    },
+    {
       "slug": "redsheet",
       "name": "赤シート",
       "tagline": "教材に重ねて答えを隠す、スマホの赤下敷き",
@@ -104,6 +120,42 @@
       "genre": "life",
       "category": "ライフスタイル",
       "play": "com.tiritara.tenkeirin"
+    },
+    {
+      "slug": "kotodama-quest",
+      "name": "コトダマクエスト",
+      "tagline": "マイクに叫んだ言葉が技になる、レトロRPG",
+      "genre": "game",
+      "category": "RPG",
+      "play": "com.tiritara.kotodamaquest",
+      "ios": "6837722757"
+    },
+    {
+      "slug": "mahjong",
+      "name": "ロン！俺雀荘",
+      "tagline": "縦画面・片手で遊べる、4人打ちリーチ麻雀",
+      "genre": "game",
+      "category": "麻雀",
+      "play": "com.tiritara.mahjong",
+      "ios": "6834650728"
+    },
+    {
+      "slug": "iro-no-takumi",
+      "name": "色の匠",
+      "tagline": "絵の具を混ぜて目標の色をつくる、調色パズル",
+      "genre": "game",
+      "category": "パズル",
+      "play": "com.tiritara.huesqueeze",
+      "ios": "6833388446"
+    },
+    {
+      "slug": "gacchan-train",
+      "name": "がっちゃんトレイン",
+      "tagline": "同じ色の電車をくっつけて消す、電車パズル",
+      "genre": "game",
+      "category": "パズル",
+      "play": "com.tiritara.hitchpop",
+      "ios": "6831284120"
     },
     {
       "slug": "lazerfloor",
