@@ -37,8 +37,11 @@
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
 
-  var flyers = cards.map(function (card, i) {
+  // 浮かべるのは配置を用意してある数まで（一覧の上から順）。残りは最初から一覧に表示する
+  var maxFlyers = Math.min(SLOTS.length * 2, CLOUD.length);
+  var flyers = cards.slice(0, maxFlyers).map(function (card, i) {
     var icon = card.querySelector('.app-icon');
+    icon.classList.add('fly-target');
     var a = document.createElement('a');
     a.className = 'flyer';
     a.href = card.getAttribute('href');

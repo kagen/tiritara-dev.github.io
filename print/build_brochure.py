@@ -37,7 +37,7 @@ def qr_svg(url, dark="#0d1222"):
     return svg.replace("<svg ", '<svg class="qr" preserveAspectRatio="xMidYMid meet" ', 1)
 
 
-CLOUD_W, CLOUD_H, LOGO = 74, 104, 30  # 表紙のアイコン雲の領域とロゴの大きさ（mm）
+CLOUD_W, CLOUD_H, LOGO = 74, 120, 30  # 表紙のアイコン雲の領域とロゴの大きさ（mm）
 
 
 def cloud_layout(n):
@@ -51,7 +51,7 @@ def cloud_layout(n):
 
 def _try_cloud(n, seed):
     rnd = random.Random(seed)
-    sizes = [14, 11, 12, 10, 13, 11, 14, 10, 12, 11, 13, 10, 12, 11, 10, 13, 11]
+    sizes = [13, 10, 11, 9, 12, 10, 13, 9, 11, 10, 12, 9]
     lx0, ly0 = (CLOUD_W - LOGO) / 2 - 3, (CLOUD_H - LOGO) / 2 - 3
     lx1, ly1 = lx0 + LOGO + 6, ly0 + LOGO + 6
     placed = []
@@ -209,22 +209,15 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
 .stat b {{ display: block; font-family: "Avenir Next", sans-serif; font-weight: 700; font-size: 17pt; line-height: 1.1;
   background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; color: transparent; }}
 .stat span {{ font-size: 7pt; color: var(--muted); }}
-.points {{ list-style: none; display: grid; gap: 3mm; }}
-.points li {{ padding-left: 4.5mm; position: relative; font-size: 7.8pt; color: var(--muted); }}
-.points li::before {{ content: ""; position: absolute; left: 0; top: 1.6mm; width: 2mm; height: 2mm; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); }}
-.points b {{ display: block; color: var(--ink); font-size: 8.6pt; }}
 
 /* ---- アプリ一覧 ---- */
 .list {{ list-style: none; display: grid; gap: 2.6mm; }}
-.list.roomy {{ gap: 5.2mm; }}
 .app {{ display: flex; gap: 3mm; align-items: center; }}
 .app img {{ width: 11.5mm; height: 11.5mm; border-radius: 2.8mm; border: .2mm solid var(--line); flex: none; }}
 .name {{ font-weight: 700; font-size: 8.6pt; line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 1mm; }}
 .tag {{ font-size: 7.1pt; color: var(--muted); line-height: 1.5; }}
 .pf {{ font-family: "Avenir Next", sans-serif; font-weight: 600; font-size: 5.6pt; letter-spacing: .02em; color: var(--accent);
   border: .2mm solid #c8d6f6; border-radius: 1mm; padding: 0 1mm; line-height: 1.6; }}
-.section-gap {{ margin-top: 6mm; }}
 .webs {{ list-style: none; display: grid; gap: 2.5mm; }}
 .web {{ background: var(--soft); border-radius: 2.5mm; padding: 2.8mm 3.5mm; }}
 .web .url {{ font-family: "Avenir Next", sans-serif; font-size: 6.8pt; color: var(--accent); margin-top: .5mm; }}
@@ -258,10 +251,11 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
       <div class="stat"><b>{n_android}</b><span>Android</span></div>
       <div class="stat"><b>{n_ios}</b><span>iOS</span></div>
     </div>
-    <ul class="points">
-      <li><b>暮らしを少し便利に</b>買い物リスト、乗り過ごし防止、六曜カレンダー、ガーデニング記録など。</li>
-      <li><b>すきま時間に遊べるゲーム</b>アーケード、ボードゲーム、カードゲーム、脳トレパズル。</li>
-      <li><b>Web サービス・業務システム</b>オンライン絵馬や、QR コードで打刻する勤怠システム。</li>
+    <p class="eyebrow">Web</p>
+    <h2>Web サービス</h2>
+    <div class="rule"></div>
+    <ul class="webs">
+{web_html}
     </ul>
   </div>
 
@@ -292,13 +286,13 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
   <span class="fold" style="left:97mm"></span><span class="fold" style="left:197mm"></span>
 </section>
 
-<!-- 内側（2ページ目）: 暮らし・ツール | ゲーム・Web | おすすめ -->
+<!-- 内側（2ページ目）: 暮らし・ツール | ゲーム | おすすめ -->
 <section class="sheet inside">
   <div class="panel">
     <p class="eyebrow">Apps</p>
     <h2>暮らし・ツールのアプリ</h2>
     <div class="rule"></div>
-    <ul class="list roomy">
+    <ul class="list">
 {''.join(app_row(a, store) for a in life)}
     </ul>
   </div>
@@ -309,13 +303,6 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
     <div class="rule"></div>
     <ul class="list">
 {''.join(app_row(a, store) for a in games)}
-    </ul>
-    <div class="section-gap"></div>
-    <p class="eyebrow">Web</p>
-    <h2>Web サービス</h2>
-    <div class="rule"></div>
-    <ul class="webs">
-{web_html}
     </ul>
   </div>
 
