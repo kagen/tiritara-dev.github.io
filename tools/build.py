@@ -117,7 +117,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
       <a href="{IOS_DEV}" target="_blank" rel="noopener">App Store</a>
       <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
       <a href="{PRIVACY_ANDROID}" target="_blank" rel="noopener">プライバシーポリシー</a>
-      <a href="mailto:{CONTACT}">お問い合わせ</a>
+      <a href="{prefix}contact/">お問い合わせ</a>
     </nav>
   </div>
 </footer>
@@ -524,8 +524,84 @@ def build_web(site, projects):
     out.write_text(html, encoding="utf-8")
 
 
+def build_contact():
+    """お問い合わせページ（contact/）。Google Play のニュース＆雑誌ポリシーで求められる、
+    連絡先と分かる専用のページ。ニュースアプリは #globenews に個別の欄を置く。"""
+    prefix = "../"
+    mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+    rows = [
+        ("運営者 / Operator", "tiritara.dev"),
+        ("メール / Email", mail),
+        ("ウェブサイト / Website", f'<a href="{SITE}">{SITE.removeprefix("https://").rstrip("/")}</a>'),
+        ("Google Play", f'<a href="{PLAY_DEV}" target="_blank" rel="noopener">tiritara.dev</a>'),
+        ("App Store", f'<a href="{IOS_DEV}" target="_blank" rel="noopener">tiritara.dev</a>'),
+        ("プライバシー / Privacy", f'<a href="{PRIVACY_ANDROID}" target="_blank" rel="noopener">Android</a> · '
+                                   f'<a href="{PRIVACY_IOS}" target="_blank" rel="noopener">iOS</a>'),
+    ]
+    info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+    news_subject = "%E3%81%8F%E3%82%8B%E3%81%8F%E3%82%8B%E5%9C%B0%E7%90%83%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9"  # くるくる地球ニュース
+    body = f"""<div class="wrap">
+  <a class="back" href="{prefix}index.html">← トップ</a>
+  <section class="detail-hero">
+    <div class="detail-head">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>お問い合わせ</h1>
+        <p class="lead">tiritara.dev のアプリ・Web サービスに関するご質問、不具合のご報告、ご意見はメールでお寄せください。</p>
+      </div>
+    </div>
+    <div class="store-buttons"><a class="web-cta" href="mailto:{CONTACT}">{CONTACT} にメールする</a></div>
+    <p class="store-note">通常、数日以内に返信します。お問い合わせの際は、アプリ名と端末（Android / iPhone）をお書き添えください。</p>
+  </section>
+</div>
+
+<section class="section" style="padding-top:40px">
+  <div class="wrap detail-body">
+    <article class="prose">
+      <p>tiritara.dev は、スマートフォン向けのアプリと Web サービスを個人で開発・運営しています。</p>
+      <h3>連絡先</h3>
+      <ul>
+        <li>運営者：tiritara.dev</li>
+        <li>メール：{mail}</li>
+      </ul>
+      <h3>Contact (English)</h3>
+      <p>tiritara.dev is an independent developer of mobile apps and web services. For questions, bug reports or feedback, please email {mail}. Please include the app name and your device (Android / iPhone).</p>
+    </article>
+    <dl class="info">{info}</dl>
+  </div>
+</section>
+
+<section class="section" id="globenews" style="padding-top:0">
+  <div class="wrap detail-body">
+    <article class="prose">
+      <h3>くるくる地球ニュース（Twirl the Earth News）</h3>
+      <p>世界のニュースを地球儀の上で読むニュース アグリゲーター（情報集約）アプリです。見出しと要約は、複数の報道をもとに AI が作成し、各ニュースに出典（元記事）へのリンクを付けています。</p>
+      <ul>
+        <li>発行・運営：tiritara.dev</li>
+        <li>連絡先：<a href="mailto:{CONTACT}?subject={news_subject}">{CONTACT}</a></li>
+        <li>受け付けている内容：アプリの使い方・不具合、ニュースの要約や位置の誤り、出典の表示、掲載に関するご連絡（報道機関の方を含む）</li>
+      </ul>
+      <p>アプリ内では「設定 → お問い合わせ」から、このページとメールを開けます。</p>
+      <h3>Twirl the Earth News (English)</h3>
+      <p>A news aggregator app that shows world news on a 3D globe. Headlines and summaries are written by AI from multiple reports, and every story links to its original sources. Published and operated by tiritara.dev. For questions, bug reports, corrections to summaries or locations, source attribution, or publisher inquiries, please email <a href="mailto:{CONTACT}?subject=Twirl%20the%20Earth%20News">{CONTACT}</a>. In the app, open Settings → Contact us.</p>
+    </article>
+  </div>
+</section>"""
+    html = page(
+        title="お問い合わせ | tiritara.dev",
+        description="tiritara.dev（アプリ・Web サービスの開発者）へのお問い合わせ先。メール tiritara.dev@gmail.com。",
+        prefix=prefix,
+        body=body,
+        canonical="contact/",
+        og_image="tiritara_logo_t.png",
+    )
+    out = ROOT / "contact" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
 def build_sitemap(projects):
-    urls = [""] + [f"apps/{a['slug']}/" for a in projects["apps"]] + [f"web/{w['slug']}/" for w in projects["web"]]
+    urls = ["", "contact/"] + [f"apps/{a['slug']}/" for a in projects["apps"]] + [f"web/{w['slug']}/" for w in projects["web"]]
     today = date.today().isoformat()
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -543,8 +619,9 @@ def main():
         build_app(app, projects, store)
     for site in projects["web"]:
         build_web(site, projects)
+    build_contact()
     build_sitemap(projects)
-    print("built", 1 + len(projects["apps"]) + len(projects["web"]), "pages")
+    print("built", 2 + len(projects["apps"]) + len(projects["web"]), "pages")
 
 
 if __name__ == "__main__":
