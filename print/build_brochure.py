@@ -20,6 +20,7 @@ ROOT = HERE.parent
 SITE = "https://tiritara-dev.github.io/"
 PLAY_DEV = "https://play.google.com/store/apps/dev?id=5924475083153244319"
 IOS_DEV = "https://apps.apple.com/jp/developer/id6800308304"
+X_URL = "https://x.com/tiritara_dev"
 CONTACT = "tiritara.dev@gmail.com"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -51,7 +52,7 @@ def cloud_layout(n):
 
 def _try_cloud(n, seed):
     rnd = random.Random(seed)
-    sizes = [13, 10, 11, 9, 12, 10, 13, 9, 11, 10, 12, 9]
+    sizes = [12, 10, 11, 9, 12, 9, 12, 9, 11, 10, 11, 9]
     lx0, ly0 = (CLOUD_W - LOGO) / 2 - 3, (CLOUD_H - LOGO) / 2 - 3
     lx1, ly1 = lx0 + LOGO + 6, ly0 + LOGO + 6
     placed = []
@@ -63,7 +64,7 @@ def _try_cloud(n, seed):
             cy = rnd.uniform(r, CLOUD_H - r)
             if lx0 - r < cx < lx1 + r and ly0 - r < cy < ly1 + r:
                 continue
-            if all((cx - px) ** 2 + (cy - py) ** 2 > (r + pr + 1.2) ** 2 for px, py, pr, _ in placed):
+            if all((cx - px) ** 2 + (cy - py) ** 2 > (r + pr + 0.9) ** 2 for px, py, pr, _ in placed):
                 break
         else:
             return None
@@ -214,6 +215,9 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
 .list {{ list-style: none; display: grid; gap: 2.6mm; }}
 .app {{ display: flex; gap: 3mm; align-items: center; }}
 .app img {{ width: 11.5mm; height: 11.5mm; border-radius: 2.8mm; border: .2mm solid var(--line); flex: none; }}
+/* アプリが多いときは行を詰めて1面に収める */
+.list.dense {{ gap: 1.5mm; }}
+.list.dense .app img {{ width: 9.5mm; height: 9.5mm; border-radius: 2.3mm; }}
 .name {{ font-weight: 700; font-size: 8.6pt; line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 1mm; }}
 .tag {{ font-size: 7.1pt; color: var(--muted); line-height: 1.5; }}
 .pf {{ font-family: "Avenir Next", sans-serif; font-weight: 600; font-size: 5.6pt; letter-spacing: .02em; color: var(--accent);
@@ -268,6 +272,7 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
     <div class="stores">
       <div class="store">{qr_svg(PLAY_DEV)}<b>Google Play</b>Android 版</div>
       <div class="store">{qr_svg(IOS_DEV)}<b>App Store</b>iPhone・iPad 版</div>
+      <div class="store">{qr_svg(X_URL)}<b>X</b>@tiritara_dev</div>
     </div>
     <div class="contact"><b>{CONTACT}</b>ご感想・ご要望・お仕事のご相談はお気軽にどうぞ</div>
   </div>
@@ -292,7 +297,7 @@ h2 {{ font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 
     <p class="eyebrow">Apps</p>
     <h2>暮らし・ツールのアプリ</h2>
     <div class="rule"></div>
-    <ul class="list">
+    <ul class="list{' dense' if len(life) > 12 else ''}">
 {''.join(app_row(a, store) for a in life)}
     </ul>
   </div>

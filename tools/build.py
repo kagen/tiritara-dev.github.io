@@ -20,6 +20,9 @@ IOS_DEV = "https://apps.apple.com/jp/developer/id6800308304"
 PRIVACY_ANDROID = "https://kagen.github.io/tiritara-privacy/"
 PRIVACY_IOS = "https://kagen.github.io/tiritara-privacy/ios.html"
 GITHUB = "https://github.com/kagen"
+X_URL = "https://x.com/tiritara_dev"
+X_HANDLE = "@tiritara_dev"
+ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg>'
 GA_ID = "G-RM99KGWLQQ"  # Google アナリティクス（tiritara.dev プロパティ）
 
 
@@ -89,6 +92,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
 <meta property="og:url" content="{e(SITE + canonical)}">
 {og}
 <meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="{X_HANDLE}">
 <link rel="icon" href="{prefix}tiritara_logo_t.png">
 <link rel="apple-touch-icon" href="{prefix}tiritara_logo_t.png">
 {FONTS}
@@ -103,6 +107,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
       <a href="{nav_prefix}index.html#apps">アプリ</a>
       <a href="{nav_prefix}index.html#web">Web</a>
       <a href="{nav_prefix}index.html#tools">ツール</a>
+      <a class="nav-x" href="{X_URL}" target="_blank" rel="noopener" aria-label="X（{X_HANDLE}）">{ICON_X}</a>
     </nav>
   </div>
 </header>
@@ -115,6 +120,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
     <nav class="footer-links" aria-label="フッター">
       <a href="{PLAY_DEV}" target="_blank" rel="noopener">Google Play</a>
       <a href="{IOS_DEV}" target="_blank" rel="noopener">App Store</a>
+      <a href="{X_URL}" target="_blank" rel="noopener">X</a>
       <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
       <a href="{PRIVACY_ANDROID}" target="_blank" rel="noopener">プライバシーポリシー</a>
       <a href="{prefix}contact/">お問い合わせ</a>
@@ -533,6 +539,7 @@ def build_contact():
         ("運営者 / Operator", "tiritara.dev"),
         ("メール / Email", mail),
         ("ウェブサイト / Website", f'<a href="{SITE}">{SITE.removeprefix("https://").rstrip("/")}</a>'),
+        ("X", f'<a href="{X_URL}" target="_blank" rel="noopener">{X_HANDLE}</a>'),
         ("Google Play", f'<a href="{PLAY_DEV}" target="_blank" rel="noopener">tiritara.dev</a>'),
         ("App Store", f'<a href="{IOS_DEV}" target="_blank" rel="noopener">tiritara.dev</a>'),
         ("プライバシー / Privacy", f'<a href="{PRIVACY_ANDROID}" target="_blank" rel="noopener">Android</a> · '

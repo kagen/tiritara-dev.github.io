@@ -87,6 +87,9 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
 .list { list-style: none; display: grid; gap: 2.6mm; }
 .app { display: flex; gap: 3mm; align-items: center; }
 .app img { width: 11.5mm; height: 11.5mm; border-radius: 2.8mm; border: .2mm solid var(--line); flex: none; }
+/* アプリが多いときは行を詰めて1面に収める */
+.list.dense { gap: 1.5mm; }
+.list.dense .app img { width: 9.5mm; height: 9.5mm; border-radius: 2.3mm; }
 .name { font-weight: 700; font-size: 8.6pt; line-height: 1.35; display: flex; align-items: center; flex-wrap: wrap; gap: 1mm; }
 .tag { font-size: 7.1pt; color: var(--muted); line-height: 1.5; }
 .pf { font-family: "Avenir Next", sans-serif; font-weight: 600; font-size: 5.6pt; letter-spacing: .02em; color: var(--accent);
@@ -119,10 +122,10 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
     <div class="rule"></div>
     <p class="body">tiritara.dev は、Android・iOS アプリと Web サービスを個人で企画・開発しています。毎日のちょっとした不便をなくすツールから、気軽に遊べるゲーム、お店や会社で使える業務システムまで。使う人がちょっと笑顔になれるものづくりを目指しています。</p>
     <div class="stats">
-      <div class="stat"><b>24</b><span>公開中のアプリ</span></div>
+      <div class="stat"><b>26</b><span>公開中のアプリ</span></div>
       <div class="stat"><b>2</b><span>Web サービス</span></div>
-      <div class="stat"><b>23</b><span>Android</span></div>
-      <div class="stat"><b>18</b><span>iOS</span></div>
+      <div class="stat"><b>26</b><span>Android</span></div>
+      <div class="stat"><b>22</b><span>iOS</span></div>
     </div>
     <p class="eyebrow">Web</p>
     <h2>Web サービス</h2>
@@ -144,6 +147,7 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
     <div class="stores">
       <div class="store"><svg class="qr" preserveAspectRatio="xMidYMid meet" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0d1222" d="M2 2.5h7m1 0h3m2 0h1m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h4m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m5 0h3m3 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h4m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h1m1 0h3m2 0h3m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h2m1 0h1m2 0h5m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m3 0h1m4 0h4m1 0h2m-24 1h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m-32 1h4m2 0h1m2 0h3m3 0h1m1 0h4m1 0h2m1 0h2m1 0h4m-33 1h2m3 0h2m1 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h4m1 0h3m1 0h2m-33 1h1m1 0h3m3 0h2m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m-32 1h1m1 0h2m1 0h3m2 0h2m3 0h6m2 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h2m2 0h5m6 0h1m1 0h1m-32 1h1m5 0h3m1 0h2m1 0h1m4 0h2m1 0h1m2 0h1m1 0h1m2 0h2m-31 1h1m1 0h4m1 0h1m1 0h1m2 0h1m1 0h1m6 0h2m2 0h2m3 0h1m-31 1h5m1 0h3m2 0h1m1 0h2m1 0h1m2 0h8m1 0h3m-31 1h1m1 0h3m3 0h1m1 0h4m1 0h1m6 0h3m1 0h1m1 0h2m2 0h1m-33 1h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h4m1 0h3m3 0h3m1 0h2m-32 1h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h5m4 0h1m1 0h2m1 0h1m3 0h1m-32 1h1m3 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3m-32 1h1m1 0h4m2 0h3m6 0h1m1 0h1m2 0h3m1 0h1m2 0h1m2 0h1m-27 1h4m4 0h1m3 0h1m1 0h5m1 0h2m2 0h3m-32 1h3m3 0h4m1 0h1m5 0h2m4 0h2m1 0h3m-30 1h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m4 0h7m2 0h2m-25 1h4m2 0h6m3 0h2m3 0h2m1 0h1m-32 1h7m1 0h2m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m4 0h3m1 0h1m1 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h6m1 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h4m1 0h1m8 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m-31 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h3m3 0h1m1 0h5m3 0h1m-33 1h7m1 0h1m3 0h3m2 0h3m1 0h1m3 0h1m2 0h1m1 0h1"/></svg><b>Google Play</b>Android 版</div>
       <div class="store"><svg class="qr" preserveAspectRatio="xMidYMid meet" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0d1222" d="M2 2.5h7m2 0h2m5 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m3 0h1m2 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m3 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m2 0h4m2 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h5m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m-25 1h1m1 0h5m4 0h1m1 0h2m1 0h4m2 0h1m1 0h1m1 0h5m-31 1h1m7 0h4m1 0h1m2 0h9m1 0h2m1 0h2m1 0h1m-31 1h1m1 0h7m2 0h5m2 0h1m4 0h1m2 0h1m1 0h2m-32 1h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h5m1 0h4m1 0h1m1 0h3m-26 1h2m1 0h2m4 0h3m3 0h1m7 0h2m-30 1h1m1 0h3m6 0h1m3 0h1m1 0h2m2 0h7m1 0h4m-33 1h1m1 0h2m2 0h4m2 0h2m1 0h3m2 0h2m3 0h3m1 0h3m-30 1h2m1 0h1m1 0h3m1 0h1m1 0h3m5 0h1m1 0h4m2 0h2m-31 1h5m1 0h1m1 0h1m5 0h2m1 0h1m4 0h1m2 0h1m1 0h3m2 0h1m-33 1h1m2 0h1m1 0h1m1 0h4m5 0h1m1 0h6m2 0h2m1 0h4m-30 1h1m1 0h6m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h3m1 0h2m-28 1h2m4 0h2m1 0h1m1 0h2m2 0h3m2 0h1m2 0h6m-33 1h4m2 0h1m1 0h2m1 0h5m2 0h2m7 0h3m1 0h2m-33 1h1m1 0h1m1 0h1m4 0h1m4 0h4m2 0h7m3 0h1m1 0h1m-33 1h1m4 0h2m1 0h6m3 0h3m1 0h1m2 0h1m6 0h1m-32 1h1m3 0h1m7 0h2m2 0h1m1 0h4m2 0h2m1 0h2m1 0h1m-31 1h1m2 0h4m3 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h5m-21 1h2m3 0h2m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m1 0h3m1 0h3m2 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h2m1 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h1m4 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h1m5 0h2m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m1 0h1m2 0h2m1 0h4m1 0h1m-30 1h1m5 0h1m2 0h3m3 0h1m2 0h1m2 0h1m1 0h1m4 0h3m-31 1h7m1 0h2m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h1"/></svg><b>App Store</b>iPhone・iPad 版</div>
+      <div class="store"><svg class="qr" preserveAspectRatio="xMidYMid meet" viewBox="0 0 29 29" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#0d1222" d="M2 2.5h7m1 0h1m1 0h2m2 0h1m3 0h7m-25 1h1m5 0h1m1 0h1m1 0h1m2 0h2m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m2 0h1m4 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h5m3 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m4 0h2m1 0h1m3 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m1 0h4m-15 1h1m2 0h6m5 0h1m1 0h2m2 0h1m1 0h3m-23 1h1m5 0h1m1 0h1m1 0h1m1 0h2m4 0h4m-18 1h1m1 0h1m1 0h1m3 0h2m4 0h2m2 0h1m-25 1h6m2 0h2m1 0h2m1 0h1m2 0h1m2 0h5m-25 1h2m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m5 0h1m-25 1h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m3 0h1m2 0h1m-24 1h2m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h5m-25 1h1m7 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m-25 1h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h5m1 0h2m-16 1h3m5 0h1m3 0h1m1 0h2m-24 1h7m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h2m3 0h1m2 0h1m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h2m2 0h9m-21 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m2 0h5m-25 1h1m5 0h1m3 0h2m2 0h1m4 0h2m1 0h3m-25 1h7m1 0h2m1 0h2m3 0h1m4 0h1m2 0h1"/></svg><b>X</b>@tiritara_dev</div>
     </div>
     <div class="contact"><b>tiritara.dev@gmail.com</b>ご感想・ご要望・お仕事のご相談はお気軽にどうぞ</div>
   </div>
@@ -151,30 +155,32 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
   <div class="panel cover">
     <div class="cover-card">
       <div class="cloud">
-        <img class="float" src="../assets/apps/beautifuldays/icon.webp" alt="" style="left:9.4mm;top:91.8mm;width:13mm;height:13mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/nekogaippai/icon.png" alt="" style="left:1.4mm;top:55.3mm;width:10mm;height:10mm;transform:rotate(6deg)">
-<img class="float" src="../assets/apps/redsheet/icon.webp" alt="" style="left:55.7mm;top:9.7mm;width:11mm;height:11mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/dazen/icon.webp" alt="" style="left:3.5mm;top:42.3mm;width:9mm;height:9mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/train-alarm/icon.webp" alt="" style="left:15.4mm;top:12.9mm;width:12mm;height:12mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/kattalyst/icon.webp" alt="" style="left:32.4mm;top:100.8mm;width:10mm;height:10mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/rosanauts/icon.webp" alt="" style="left:35.8mm;top:82.1mm;width:13mm;height:13mm;transform:rotate(-9deg)">
-<img class="float" src="../assets/apps/rokuyou-calendar/icon.webp" alt="" style="left:38.6mm;top:14.1mm;width:9mm;height:9mm;transform:rotate(-4deg)">
-<img class="float" src="../assets/apps/soundbtn/icon.webp" alt="" style="left:17.4mm;top:107.4mm;width:11mm;height:11mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/bear-alert/icon.webp" alt="" style="left:27.9mm;top:24.1mm;width:10mm;height:10mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/lenticular/icon.webp" alt="" style="left:43.5mm;top:27.4mm;width:12mm;height:12mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/liferec/icon.webp" alt="" style="left:4.1mm;top:107.4mm;width:9mm;height:9mm;transform:rotate(6deg)">
-<img class="float" src="../assets/apps/minnanoichiji/icon.webp" alt="" style="left:58.9mm;top:64.6mm;width:13mm;height:13mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/tenkeirin/icon.webp" alt="" style="left:1.7mm;top:7.6mm;width:10mm;height:10mm;transform:rotate(4deg)">
-<img class="float" src="../assets/apps/kotodama-quest/icon.webp" alt="" style="left:61.1mm;top:90.0mm;width:11mm;height:11mm;transform:rotate(-9deg)">
-<img class="float" src="../assets/apps/mahjong/icon.webp" alt="" style="left:60.2mm;top:107.5mm;width:9mm;height:9mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/iro-no-takumi/icon.webp" alt="" style="left:1.8mm;top:73.5mm;width:12mm;height:12mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/gacchan-train/icon.webp" alt="" style="left:60.5mm;top:43.9mm;width:10mm;height:10mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/lazerfloor/icon.webp" alt="" style="left:4.5mm;top:26.0mm;width:13mm;height:13mm;transform:rotate(-9deg)">
-<img class="float" src="../assets/apps/square-drawing/icon.webp" alt="" style="left:47.6mm;top:97.3mm;width:9mm;height:9mm;transform:rotate(9deg)">
-<img class="float" src="../assets/apps/flightchess/icon.webp" alt="" style="left:19.5mm;top:79.6mm;width:11mm;height:11mm;transform:rotate(-9deg)">
-<img class="float" src="../assets/apps/runfast/icon.webp" alt="" style="left:62.7mm;top:26.4mm;width:10mm;height:10mm;transform:rotate(6deg)">
-<img class="float" src="../assets/apps/24-points/icon.webp" alt="" style="left:26.6mm;top:1.5mm;width:12mm;height:12mm;transform:rotate(-6deg)">
-<img class="float" src="../assets/apps/chinese-chess/icon.webp" alt="" style="left:53.2mm;top:79.9mm;width:9mm;height:9mm;transform:rotate(-6deg)">
+        <img class="float" src="../assets/apps/globenews/icon.webp" alt="" style="left:3.7mm;top:63.5mm;width:12mm;height:12mm;transform:rotate(-4deg)">
+<img class="float" src="../assets/apps/pierrotface/icon.webp" alt="" style="left:61.6mm;top:32.3mm;width:10mm;height:10mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/beautifuldays/icon.webp" alt="" style="left:60.3mm;top:69.0mm;width:11mm;height:11mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/nekogaippai/icon.webp" alt="" style="left:56.8mm;top:3.0mm;width:9mm;height:9mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/redsheet/icon.webp" alt="" style="left:33.8mm;top:87.1mm;width:12mm;height:12mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/dazen/icon.webp" alt="" style="left:33.6mm;top:24.9mm;width:9mm;height:9mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/train-alarm/icon.webp" alt="" style="left:59.7mm;top:91.5mm;width:12mm;height:12mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/kattalyst/icon.webp" alt="" style="left:29.1mm;top:103.7mm;width:9mm;height:9mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/rosanauts/icon.webp" alt="" style="left:4.2mm;top:37.6mm;width:11mm;height:11mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/rokuyou-calendar/icon.webp" alt="" style="left:33.0mm;top:5.9mm;width:10mm;height:10mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/soundbtn/icon.webp" alt="" style="left:18.0mm;top:18.3mm;width:11mm;height:11mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/bear-alert/icon.webp" alt="" style="left:46.5mm;top:106.8mm;width:9mm;height:9mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/lenticular/icon.webp" alt="" style="left:15.9mm;top:92.7mm;width:12mm;height:12mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/liferec/icon.webp" alt="" style="left:2.5mm;top:18.1mm;width:10mm;height:10mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/minnanoichiji/icon.webp" alt="" style="left:15.5mm;top:3.4mm;width:11mm;height:11mm;transform:rotate(9deg)">
+<img class="float" src="../assets/apps/tenkeirin/icon.webp" alt="" style="left:62.0mm;top:17.2mm;width:9mm;height:9mm;transform:rotate(6deg)">
+<img class="float" src="../assets/apps/kotodama-quest/icon.webp" alt="" style="left:46.3mm;top:14.1mm;width:12mm;height:12mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/mahjong/icon.webp" alt="" style="left:1.3mm;top:107.1mm;width:9mm;height:9mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/iro-no-takumi/icon.webp" alt="" style="left:59.2mm;top:48.8mm;width:12mm;height:12mm;transform:rotate(-4deg)">
+<img class="float" src="../assets/apps/gacchan-train/icon.webp" alt="" style="left:50.1mm;top:30.0mm;width:9mm;height:9mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/lazerfloor/icon.webp" alt="" style="left:6.7mm;top:79.5mm;width:11mm;height:11mm;transform:rotate(-6deg)">
+<img class="float" src="../assets/apps/square-drawing/icon.webp" alt="" style="left:59.2mm;top:108.8mm;width:10mm;height:10mm;transform:rotate(4deg)">
+<img class="float" src="../assets/apps/flightchess/icon.webp" alt="" style="left:1.7mm;top:93.0mm;width:11mm;height:11mm;transform:rotate(6deg)">
+<img class="float" src="../assets/apps/runfast/icon.webp" alt="" style="left:18.4mm;top:109.1mm;width:9mm;height:9mm;transform:rotate(-9deg)">
+<img class="float" src="../assets/apps/24-points/icon.webp" alt="" style="left:49.0mm;top:80.1mm;width:12mm;height:12mm;transform:rotate(6deg)">
+<img class="float" src="../assets/apps/chinese-chess/icon.webp" alt="" style="left:1.2mm;top:4.8mm;width:10mm;height:10mm;transform:rotate(6deg)">
         <div class="logo-box"><div class="mark"></div></div>
       </div>
       <h1 class="en">tiritara.dev</h1>
@@ -191,13 +197,19 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
     <p class="eyebrow">Apps</p>
     <h2>暮らし・ツールのアプリ</h2>
     <div class="rule"></div>
-    <ul class="list">
+    <ul class="list dense">
 <li class="app">
-  <img src="../assets/apps/beautifuldays/icon.webp" alt="">
-  <div><p class="name">日々是 Beautiful Days<span class="pf">Android</span></p><p class="tag">1日1枚の写真で綴る、カレンダー日記</p></div>
+  <img src="../assets/apps/globenews/icon.webp" alt="">
+  <div><p class="name">くるくる地球ニュース<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">地球儀を回して、世界のニュースを場所と一緒に</p></div>
 </li><li class="app">
-  <img src="../assets/apps/nekogaippai/icon.png" alt="">
-  <div><p class="name">ねこがいっぱい<span class="pf">iOS</span></p><p class="tag">3匹の猫が画面の中でくつろぐ、癒やしアプリ</p></div>
+  <img src="../assets/apps/pierrotface/icon.webp" alt="">
+  <div><p class="name">ピエロ変顔<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">顔にピエロや隈取をリアルタイムで重ねるカメラ</p></div>
+</li><li class="app">
+  <img src="../assets/apps/beautifuldays/icon.webp" alt="">
+  <div><p class="name">日々是 Beautiful Days<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">1日1枚の写真で綴る、カレンダー日記</p></div>
+</li><li class="app">
+  <img src="../assets/apps/nekogaippai/icon.webp" alt="">
+  <div><p class="name">ねこがいっぱい<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">3匹の猫が画面の中でくつろぐ、癒やしアプリ</p></div>
 </li><li class="app">
   <img src="../assets/apps/redsheet/icon.webp" alt="">
   <div><p class="name">赤シート<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">教材に重ねて答えを隠す、スマホの赤下敷き</p></div>
@@ -257,7 +269,7 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
   <div><p class="name">飛行棋 空中大激闘<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">シンプルなルールに奥深い戦略。CPUともみんなとも</p></div>
 </li><li class="app">
   <img src="../assets/apps/runfast/icon.webp" alt="">
-  <div><p class="name">Run Fast 争上游<span class="pf">Android</span></p><p class="tag">上海版大富豪。3人オンライン対戦とCPU戦</p></div>
+  <div><p class="name">Run Fast 争上游<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">上海版大富豪。3人オンライン対戦とCPU戦</p></div>
 </li><li class="app">
   <img src="../assets/apps/24-points/icon.webp" alt="">
   <div><p class="name">24ポイント<span class="pf">Android</span><span class="pf">iOS</span></p><p class="tag">4枚のカードと四則演算で「24」を作る脳トレ</p></div>
@@ -301,7 +313,7 @@ h2 { font-size: 14pt; font-weight: 700; letter-spacing: .02em; margin: 1.2mm 0 1
   </div>
 </div>
     </div>
-    <p class="foot">掲載内容は 2026年11月 時点のものです。</p>
+    <p class="foot">掲載内容は 2026年12月 時点のものです。</p>
   </div>
   <span class="fold" style="left:100mm"></span><span class="fold" style="left:200mm"></span>
 </section>
