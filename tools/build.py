@@ -202,6 +202,7 @@ def build_index(projects, store):
       <li><b>{n_ios}</b><span>iOS</span></li>
       <li><b>{len(web)}</b><span>Web サービス</span></li>
     </ul>
+    <a class="hero-x" href="{X_URL}" target="_blank" rel="noopener">{ICON_X.replace('width="16" height="16"', 'width="18" height="18"')}<span>{X_HANDLE} をフォロー</span></a>
   </div>
 </section>
 

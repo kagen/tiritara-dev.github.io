@@ -129,6 +129,7 @@ img { display: block; max-width: 100%; height: auto; }
     transition: color .2s, background .2s;
 }
 .nav a:hover { color: var(--text); background: var(--chip); }
+.nav a { white-space: nowrap; }
 .nav .nav-x { display: inline-flex; align-items: center; }
 
 /* ---------- Hero ---------- */
@@ -202,6 +203,21 @@ img { display: block; max-width: 100%; height: auto; }
     letter-spacing: -0.02em;
 }
 .hero-stats span { font-size: 13px; color: var(--muted); }
+.hero-x {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .2s, opacity .2s;
+}
+.hero-x:hover { transform: translateY(-2px); opacity: .9; }
 
 /* ---------- 浮遊アイコン（assets/hero-fly.js） ---------- */
 body.fly-side .hero {
@@ -707,7 +723,8 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
 @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
     .shots { margin: 0 -16px; padding: 8px 16px 20px; }
-    .nav a { padding: 8px 10px; }
+    .nav a { padding: 8px 8px; }
+    .brand { white-space: nowrap; }
     .hero { padding: 64px 0 48px; }
     .hero-logo { width: 96px; height: 96px; }
     .hero-stats li { min-width: 0; flex: 1 1 calc(50% - 12px); }
