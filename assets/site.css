@@ -129,6 +129,7 @@ img { display: block; max-width: 100%; height: auto; }
     transition: color .2s, background .2s;
 }
 .nav a:hover { color: var(--text); background: var(--chip); }
+.nav .nav-x { display: inline-flex; align-items: center; }
 
 /* ---------- Hero ---------- */
 .hero {

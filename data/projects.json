@@ -1,12 +1,31 @@
 {
   "apps": [
     {
+      "slug": "globenews",
+      "name": "くるくる地球ニュース",
+      "tagline": "地球儀を回して、世界のニュースを場所と一緒に",
+      "genre": "life",
+      "category": "ニュース",
+      "play": "com.tiritara.globenews",
+      "ios": "6840565824"
+    },
+    {
+      "slug": "pierrotface",
+      "name": "ピエロ変顔",
+      "tagline": "顔にピエロや隈取をリアルタイムで重ねるカメラ",
+      "genre": "life",
+      "category": "写真・ビデオ",
+      "play": "com.tiritara.pierrotface",
+      "ios": "6840380215"
+    },
+    {
       "slug": "beautifuldays",
       "name": "日々是 Beautiful Days",
       "tagline": "1日1枚の写真で綴る、カレンダー日記",
       "genre": "life",
       "category": "写真・日記",
-      "play": "com.tiritara.beautifuldays"
+      "play": "com.tiritara.beautifuldays",
+      "ios": "6824185097"
     },
     {
       "slug": "nekogaippai",
@@ -14,6 +33,7 @@
       "tagline": "3匹の猫が画面の中でくつろぐ、癒やしアプリ",
       "genre": "life",
       "category": "エンタメ",
+      "play": "com.tiritara.nekogaippai",
       "ios": "6834853883"
     },
     {
@@ -189,7 +209,8 @@
       "tagline": "上海版大富豪。3人オンライン対戦とCPU戦",
       "genre": "game",
       "category": "カードゲーム",
-      "play": "com.tiritara.runfast"
+      "play": "com.tiritara.runfast",
+      "ios": "6840286629"
     },
     {
       "slug": "24-points",
