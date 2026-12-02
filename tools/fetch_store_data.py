@@ -40,7 +40,7 @@ def play_listing(pkg):
     if desc:
         full = re.sub(r"<br\s*/?>", "\n", desc.group(1))
         full = html.unescape(re.sub(r"<[^>]+>", "", full))
-    shots = re.findall(r'<img src="(https://play-lh[^"=]+)=w526-h296[^"]*"[^>]*alt="スクリーンショット画像"', s)
+    shots = re.findall(r'<img src="(https://play-lh[^"=]+)=w526-h296[^"]*"[^>]*alt="スクリーンショット[^"]*"', s)
     updated = re.search(r'"146":\[\["([0-9/]+)"', s)
     version = re.search(r'"141":\[\[\["([^"]+)"\]\]', s)
     return {
