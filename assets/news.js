@@ -73,8 +73,9 @@
     }
   }
 
-  function open() {
+  function open(index) {
     clearTimeout(closeTimer);
+    if (typeof index === 'number' && index >= 0 && index < cards.length) current = index;
     pop.hidden = false;
     pop.classList.remove('is-closing');
     size();
@@ -106,6 +107,7 @@
 
   btn.setAttribute('aria-expanded', 'false');
   btn.addEventListener('click', function () { if (pop.hidden) open(); else close(); });
+  setupTicker();
   pop.addEventListener('click', function (ev) {
     if (ev.target.closest('[data-news-close]')) close();
   });
@@ -138,6 +140,55 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     sx = sy = null;
   });
+
+  // ヘッダーの下の新着カード：数秒ごとにくるっと回って次のお知らせへ。押すとそのお知らせを開く
+  function setupTicker() {
+    var wrap = document.querySelector('.news-ticker-wrap');
+    if (!wrap) return;
+    var CLOSED_KEY = 'tiritara-news-ticker-closed';
+    var latest = btn.getAttribute('data-latest');
+    try { if (localStorage.getItem(CLOSED_KEY) === latest) return; } catch (e) { /* 保存できない環境では毎回出す */ }
+    var ticker = wrap.querySelector('.news-ticker');
+    var items = Array.prototype.slice.call(wrap.querySelectorAll('.ticker-item'));
+    var counter = wrap.querySelector('.ticker-count');
+    var at = 0, timer = null, paused = false;
+    wrap.hidden = false;
+    document.body.classList.add('has-ticker');
+    // トップの浮遊アイコンに位置を測り直させる
+    window.dispatchEvent(new Event('resize'));
+    items[0].classList.add('is-current');
+    requestAnimationFrame(function () { wrap.classList.add('is-shown'); });
+
+    function show(next) {
+      var prevItem = items[at];
+      at = (next + items.length) % items.length;
+      prevItem.classList.remove('is-current');
+      prevItem.classList.add('is-out');
+      setTimeout(function () { prevItem.classList.remove('is-out'); }, 600);
+      items[at].classList.add('is-current');
+      if (counter) counter.textContent = (at + 1) + ' / ' + items.length;
+    }
+    function tick() { if (!paused && pop.hidden) show(at + 1); }
+    if (items.length > 1 && !reduce.matches) timer = setInterval(tick, 4500);
+
+    ticker.addEventListener('mouseenter', function () { paused = true; });
+    ticker.addEventListener('mouseleave', function () { paused = false; });
+    ticker.addEventListener('focusin', function () { paused = true; });
+    ticker.addEventListener('focusout', function () { paused = false; });
+    items.forEach(function (it) {
+      it.addEventListener('click', function () { open(Number(it.getAttribute('data-index'))); });
+    });
+    wrap.querySelector('.ticker-close').addEventListener('click', function () {
+      try { localStorage.setItem(CLOSED_KEY, latest); } catch (e) { /* 同上 */ }
+      clearInterval(timer);
+      wrap.classList.remove('is-shown');
+      setTimeout(function () {
+        wrap.hidden = true;
+        document.body.classList.remove('has-ticker');
+        window.dispatchEvent(new Event('resize'));
+      }, 300);
+    });
+  }
 
   window.addEventListener('resize', function () { if (!pop.hidden) { size(); layout(); } });
 })();

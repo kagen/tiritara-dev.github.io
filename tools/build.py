@@ -237,7 +237,32 @@ def news_ui(prefix):
       <div class="news-dots">{dots}</div>
       <button type="button" class="news-next" aria-label="次のお知らせ">→</button>
     </div>"""
-    popover = f"""<div class="news-pop" id="news-pop" hidden>
+    # ヘッダーの下に出す、お知らせの見出しだけの小さなカード。複数あれば順に切り替わる（終了したものは出さない）
+    ticker = ""
+    if n_open:
+        rows = []
+        for i, n in enumerate(items[:n_open]):
+            icon = ""
+            if n.get("app") and n["app"] in STORE:
+                icon = f'<img src="{prefix}{STORE[n["app"]]["icon"]}" alt="" width="36" height="36">'
+            kind = "キャンペーン" if n.get("type") == "campaign" else "お知らせ"
+            rows.append(
+                f'<button type="button" class="ticker-item" data-index="{i}">{icon}'
+                f'<span class="ticker-text"><span class="ticker-kind">{kind}</span><span class="ticker-title">{e(n["title"])}</span></span>'
+                f'<span class="ticker-arrow" aria-hidden="true">›</span></button>'
+            )
+        count = f'<span class="ticker-count" aria-hidden="true">1 / {n_open}</span>' if n_open > 1 else ""
+        ticker = f"""<div class="news-ticker-wrap" hidden>
+  <div class="wrap">
+    <div class="news-ticker" role="region" aria-label="新着のお知らせ">
+      <div class="ticker-items">{''.join(rows)}</div>
+      {count}
+      <button type="button" class="ticker-close" aria-label="新着のお知らせを閉じる">×</button>
+    </div>
+  </div>
+</div>
+"""
+    popover = ticker + f"""<div class="news-pop" id="news-pop" hidden>
   <div class="news-backdrop" data-news-close></div>
   <div class="news-panel" role="dialog" aria-modal="true" aria-labelledby="news-pop-title">
     <div class="news-panel-head">
