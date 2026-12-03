@@ -106,7 +106,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{prefix or './'}"><img src="{prefix}tiritara_logo_t.png" alt="" width="30" height="30">tiritara.dev</a>
+    <a class="brand" href="{prefix or './'}"><picture><source srcset="{prefix}assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="{prefix}tiritara_logo_t.png" alt="" width="30" height="30"></picture>tiritara.dev</a>
     <nav class="nav" aria-label="メイン">
       <a href="{nav_prefix}index.html#apps">アプリ</a>
       <a href="{nav_prefix}index.html#web">Web</a>
@@ -297,7 +297,7 @@ def build_index(projects, store):
     )
     body = f"""<section class="hero">
   <div class="wrap">
-    <img class="hero-logo" src="tiritara_logo_t.png" alt="tiritara.dev ロゴ" width="120" height="120">
+    <picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img class="hero-logo" src="tiritara_logo_t.png" alt="tiritara.dev ロゴ" width="120" height="120"></picture>
     <p class="eyebrow">Indie app developer</p>
     <h1><span class="gradient-text">Code smarter.<br>Live smiler.</span></h1>
     <p class="hero-lead">tiritara.dev は、Android・iOS アプリと Web サービスを個人で企画・開発しています。毎日のちょっとした不便をなくすツールから、気軽に遊べるゲームまで。</p>

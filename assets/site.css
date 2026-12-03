@@ -137,6 +137,8 @@ img { display: block; max-width: 100%; height: auto; }
     padding: 96px 0 72px;
     text-align: center;
 }
+/* ダークモードでは文字を明るくしたロゴ（assets/logo-dark.png）に切り替える */
+picture { display: contents; }
 .hero-logo {
     width: 120px;
     height: 120px;
