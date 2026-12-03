@@ -245,6 +245,7 @@ picture { display: contents; }
 .news-closed { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; }
 .news-card h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.4; }
 .news-card p { margin: 0; }
+.news-card .news-period { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
 .news-steps { margin: 14px 0 0; padding-left: 1.4em; display: grid; gap: 4px; }
 .news-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .news-btn {

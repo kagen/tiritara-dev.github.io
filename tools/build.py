@@ -8,7 +8,8 @@
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
 
@@ -193,6 +194,10 @@ def news_card(n, store, prefix, app_link=True):
         icon = f'<img class="news-icon" src="{prefix}{store[n["app"]]["icon"]}" alt="" width="72" height="72">'
     kind = "キャンペーン" if n.get("type") == "campaign" else "お知らせ"
     status = '<span class="news-closed">終了しました</span>' if n.get("closed") else ""
+    period = ""
+    if n.get("until"):
+        start = n.get("start", n["date"]).replace("-", ".")
+        period = f'<p class="news-period">期間：{e(start)} 〜 {e(n["until"].replace("-", "."))}</p>'
     steps = "".join(f"<li>{e(x)}</li>" for x in n.get("steps", []))
     steps = f'<ol class="news-steps">{steps}</ol>' if steps else ""
     actions = []
@@ -207,6 +212,7 @@ def news_card(n, store, prefix, app_link=True):
         <p class="news-meta"><span class="news-kind">{kind}</span><time datetime="{e(n['date'])}">{e(n['date'].replace('-', '.'))}</time>{status}</p>
         <h3>{e(n['title'])}</h3>
         <p>{e(n['text'])}</p>
+        {period}
         {steps}
         <div class="news-actions">{''.join(actions)}</div>
         {note}
@@ -730,6 +736,12 @@ def main():
     store = json.loads((ROOT / "data/store.json").read_text(encoding="utf-8"))
     news_path = ROOT / "data/news.json"
     projects["news"] = json.loads(news_path.read_text(encoding="utf-8")) if news_path.exists() else []
+    # 期間（start〜until）は日本時間で判定する。始まる前のものは出さず、until を過ぎたものは「終了しました」にする
+    today = datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
+    projects["news"] = [n for n in projects["news"] if n.get("start", "") <= today]
+    for n in projects["news"]:
+        if n.get("until") and n["until"] < today:
+            n["closed"] = True
     NEWS[:] = projects["news"]
     STORE.update(store)
     build_index(projects, store)
