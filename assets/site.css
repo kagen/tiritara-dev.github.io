@@ -263,6 +263,120 @@ img { display: block; max-width: 100%; height: auto; }
     .news-card h3 { font-size: 19px; }
 }
 
+/* ---------- お知らせのポップアップ（assets/news.js） ---------- */
+.nav-news {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted);
+    font: inherit; font-size: 14px; cursor: pointer;
+    transition: color .2s, background .2s;
+}
+.nav-news:hover, .nav-news[aria-expanded="true"] { color: var(--text); background: var(--chip); }
+.nav-news svg { transform-origin: 50% 10%; }
+.nav-news:not(.is-seen) svg { animation: news-ring 3.2s ease-in-out 1.2s infinite; }
+.news-badge {
+    position: absolute; top: 2px; right: 4px;
+    min-width: 17px; height: 17px; padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5f6d, #ff9a3c);
+    color: #fff; font-size: 11px; font-weight: 700; line-height: 17px; text-align: center;
+    box-shadow: 0 0 0 2px var(--bg);
+}
+.nav-news.is-seen .news-badge { display: none; }
+@keyframes news-ring {
+    0%, 70%, 100% { transform: rotate(0); }
+    74% { transform: rotate(14deg); } 78% { transform: rotate(-12deg); }
+    82% { transform: rotate(8deg); } 86% { transform: rotate(-5deg); } 90% { transform: rotate(0); }
+}
+html.news-locked { overflow: hidden; }
+.news-pop { position: fixed; inset: 0; z-index: 100; overflow-y: auto; }
+.news-pop .news-panel { margin-bottom: 32px; }
+.news-pop[hidden] { display: none; }
+.news-backdrop {
+    position: absolute; inset: 0;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .25s;
+}
+.news-pop.is-open .news-backdrop { opacity: 1; }
+.news-panel {
+    position: absolute;
+    top: 76px; left: 50%;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 100px);
+    overflow: visible;
+    transform: translateX(-50%) translateY(-18px) scale(.96);
+    opacity: 0;
+    transition: transform .35s cubic-bezier(.2, .9, .25, 1.15), opacity .25s;
+    perspective: 1400px;
+}
+.news-pop.is-open .news-panel { transform: translateX(-50%); opacity: 1; }
+.news-pop.is-closing .news-panel { transition-duration: .22s; }
+.news-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.news-panel-head p { margin: 0; font-size: 20px; font-weight: 700; display: flex; flex-direction: column; }
+.news-panel-head .eyebrow { margin-bottom: 2px; }
+.news-close {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface-solid); color: var(--text);
+    font-size: 20px; line-height: 1; cursor: pointer;
+}
+.news-stack { position: relative; }
+.news-pop .news-card {
+    --pos: 0;
+    position: absolute; top: 0; left: 0; right: 0;
+    margin: 0;
+    background:
+        radial-gradient(120% 140% at 0% 0%, var(--bg-glow-1), transparent 60%),
+        radial-gradient(120% 140% at 100% 100%, var(--bg-glow-2), transparent 60%),
+        var(--surface-solid);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .12);
+    transform-origin: 50% 0;
+    transform:
+        translateY(calc(var(--pos) * 26px))
+        scale(calc(1 - var(--pos) * .05))
+        rotate(calc(var(--pos) * -2.2deg));
+    opacity: calc(1 - var(--pos) * .28);
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s;
+    cursor: default;
+}
+.news-pop .news-card:not(.is-front) { pointer-events: none; }
+/* 開いたとき：カードが奥から回りながら配られる */
+.news-pop .news-card.is-dealing { animation: news-deal .7s cubic-bezier(.2, .9, .25, 1.1) both; animation-delay: calc(var(--pos) * 70ms); }
+@keyframes news-deal {
+    from { transform: translateY(-60px) rotateX(-55deg) rotateZ(-10deg) scale(.82); opacity: 0; }
+}
+/* 次へ：手前のカードが傾いて横へ飛び、束の後ろへ回る */
+.news-pop .news-card.is-leaving { animation: news-leave .56s cubic-bezier(.4, 0, .2, 1); z-index: 99 !important; }
+@keyframes news-leave {
+    0% { transform: none; opacity: 1; }
+    42% { transform: translateX(78%) translateY(-18px) rotateY(-28deg) rotateZ(14deg); opacity: 1; }
+}
+/* 前へ：後ろのカードが横から回り込んで手前に来る */
+.news-pop .news-card.is-coming { animation: news-come .56s cubic-bezier(.2, .8, .2, 1); }
+@keyframes news-come {
+    from { transform: translateX(-78%) translateY(-18px) rotateY(28deg) rotateZ(-14deg); opacity: .4; }
+}
+.news-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 46px; }
+.news-prev, .news-next {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface-solid); color: var(--text);
+    font-size: 16px; cursor: pointer; transition: transform .2s;
+}
+.news-prev:hover, .news-next:hover { transform: scale(1.08); }
+.news-dots { display: flex; gap: 8px; }
+.news-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line-strong); cursor: pointer; transition: width .3s, background .3s; }
+.news-dot.is-active { width: 22px; background: var(--text); }
+@media (max-width: 640px) {
+    .nav-news { padding: 8px; }
+    .nav-news-label { display: none; }
+    .news-panel { top: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-news svg, .news-pop .news-card, .news-panel, .news-backdrop { animation: none !important; transition: none !important; }
+}
+
 /* ---------- 浮遊アイコン（assets/hero-fly.js） ---------- */
 body.fly-side .hero {
     min-height: min(calc(100vh - 64px), 900px);
@@ -782,6 +896,13 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
     .featured-brand { max-width: 220px; }
     .tool-list a { grid-template-columns: 1fr; }
     .tool-list .tool-meta { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 420px) {
+    .nav { gap: 0; }
+    .nav a, .nav-news { padding: 8px 6px; font-size: 13px; }
+    .brand { gap: 6px; font-size: 15px; }
+    .brand img { width: 26px; height: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

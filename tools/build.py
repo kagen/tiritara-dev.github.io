@@ -23,6 +23,9 @@ GITHUB = "https://github.com/kagen"
 X_URL = "https://x.com/tiritara_dev"
 X_HANDLE = "@tiritara_dev"
 ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg>'
+NEWS = []   # data/news.json（main で読み込む）
+STORE = {}  # data/store.json（main で読み込む）
+ICON_BELL = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
 GA_ID = "G-RM99KGWLQQ"  # Google アナリティクス（tiritara.dev プロパティ）
 
 
@@ -75,6 +78,7 @@ def e(s):
 def page(*, title, description, prefix, body, canonical, og_image=None, extra_head="", nav_prefix=None):
     nav_prefix = prefix if nav_prefix is None else nav_prefix
     og = f'<meta property="og:image" content="{e(SITE + og_image)}">' if og_image else ""
+    news_button, news_popover = news_ui(prefix)
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -107,6 +111,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
       <a href="{nav_prefix}index.html#apps">アプリ</a>
       <a href="{nav_prefix}index.html#web">Web</a>
       <a href="{nav_prefix}index.html#tools">ツール</a>
+      {news_button}
       <a class="nav-x" href="{X_URL}" target="_blank" rel="noopener" aria-label="X（{X_HANDLE}）">{ICON_X}</a>
     </nav>
   </div>
@@ -127,6 +132,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
     </nav>
   </div>
 </footer>
+{news_popover}
 </body>
 </html>
 """
@@ -180,7 +186,7 @@ def news_items(projects, app_slug=None):
     return items
 
 
-def news_card(n, store, prefix):
+def news_card(n, store, prefix, app_link=True):
     """キャンペーンなど目立たせるお知らせのカード。"""
     icon = ""
     if n.get("app") and n["app"] in store:
@@ -192,7 +198,7 @@ def news_card(n, store, prefix):
     actions = []
     if n.get("link"):
         actions.append(f'<a class="news-btn" href="{e(n["link"])}" target="_blank" rel="noopener">{ICON_X} {e(n.get("link_label", "詳しく見る"))} ↗</a>')
-    if n.get("app") and not prefix.endswith("../../"):
+    if n.get("app") and app_link:
         actions.append(f'<a class="news-btn ghost" href="{prefix}apps/{e(n["app"])}/">アプリを見る</a>')
     note = f'<p class="news-note">{e(n["note"])}</p>' if n.get("note") else ""
     return f"""<article class="news-card{' is-closed' if n.get('closed') else ''}">
@@ -208,22 +214,49 @@ def news_card(n, store, prefix):
     </article>"""
 
 
+def news_ui(prefix):
+    """ヘッダーの「お知らせ」ボタンと、押すと出てくるカードの束（assets/news.js が動かす）。"""
+    if not NEWS:
+        return "", ""
+    # 新しい順。終了したものは後ろへ
+    items = sorted(NEWS, key=lambda n: n["date"], reverse=True)
+    items = [n for n in items if not n.get("closed")] + [n for n in items if n.get("closed")]
+    n_open = sum(1 for n in items if not n.get("closed"))
+    latest = max(n["date"] for n in items)
+    badge = f'<span class="news-badge" aria-hidden="true">{n_open}</span>' if n_open else ""
+    button = (
+        f'<button class="nav-news" type="button" aria-haspopup="dialog" aria-controls="news-pop" '
+        f'data-latest="{e(latest)}" aria-label="お知らせ（{n_open}件）">{ICON_BELL}<span class="nav-news-label">お知らせ</span>{badge}</button>'
+    )
+    cards = "".join(news_card(n, STORE, prefix) for n in items)
+    nav = ""
+    if len(items) > 1:
+        dots = "".join(f'<button type="button" class="news-dot" aria-label="{i + 1}件目"></button>' for i in range(len(items)))
+        nav = f"""<div class="news-nav">
+      <button type="button" class="news-prev" aria-label="前のお知らせ">←</button>
+      <div class="news-dots">{dots}</div>
+      <button type="button" class="news-next" aria-label="次のお知らせ">→</button>
+    </div>"""
+    popover = f"""<div class="news-pop" id="news-pop" hidden>
+  <div class="news-backdrop" data-news-close></div>
+  <div class="news-panel" role="dialog" aria-modal="true" aria-labelledby="news-pop-title">
+    <div class="news-panel-head">
+      <p id="news-pop-title"><span class="eyebrow">News</span>お知らせ</p>
+      <button type="button" class="news-close" data-news-close aria-label="閉じる">×</button>
+    </div>
+    <div class="news-stack">{cards}</div>
+    {nav}
+  </div>
+</div>
+<script src="{prefix}assets/news.js?v={asset_version('assets/news.js')}" defer></script>"""
+    return button, popover
+
+
 def build_index(projects, store):
     apps, web, tools = projects["apps"], projects["web"], projects["tools"]
     n_ios = sum(1 for a in apps if a.get("ios"))
     n_android = sum(1 for a in apps if a.get("play"))
     cards = "\n".join(app_card(a, store, "") for a in apps)
-    news = news_items(projects)
-    news_section = ""
-    if news:
-        news_section = f"""
-<section class="section news" id="news">
-  <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">News</p><h2>お知らせ</h2></div></div>
-    {''.join(news_card(n, store, '') for n in news)}
-  </div>
-</section>
-"""
     web_cards = "\n".join(
         f"""<a class="web-card" href="web/{w['slug']}/">
   <div class="web-visual">{web_visual(w, '')}</div>
@@ -252,7 +285,7 @@ def build_index(projects, store):
     <a class="hero-x" href="{X_URL}" target="_blank" rel="noopener">{ICON_X.replace('width="16" height="16"', 'width="18" height="18"')}<span>{X_HANDLE} をフォロー</span></a>
   </div>
 </section>
-{news_section}
+
 <section class="section" id="apps">
   <div class="wrap">
     <div class="section-head">
@@ -461,7 +494,7 @@ def build_app(app, projects, store):
     </div>
     {store_buttons(app, s)}
   </section>
-  {''.join(news_card(n, store, prefix) for n in news_items(projects, slug))}
+  {''.join(news_card(n, store, prefix, app_link=False) for n in news_items(projects, slug))}
 </div>
 
 <section class="section" aria-label="スクリーンショット">
@@ -672,6 +705,8 @@ def main():
     store = json.loads((ROOT / "data/store.json").read_text(encoding="utf-8"))
     news_path = ROOT / "data/news.json"
     projects["news"] = json.loads(news_path.read_text(encoding="utf-8")) if news_path.exists() else []
+    NEWS[:] = projects["news"]
+    STORE.update(store)
     build_index(projects, store)
     for app in projects["apps"]:
         build_app(app, projects, store)

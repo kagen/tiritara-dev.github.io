@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=68902b48">
+<link rel="stylesheet" href="../../assets/site.css?v=b6a38b66">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Lenticular", "description": "傾けると絵が変わる、懐かしいレンチキュラーをスマホで", "applicationCategory": "エンタメ", "operatingSystem": "Android / iOS", "image": "https://tiritara-dev.github.io/assets/apps/lenticular/icon.webp", "author": {"@type": "Organization", "name": "tiritara.dev", "url": "https://tiritara-dev.github.io/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.tiritara.lenticular", "https://apps.apple.com/jp/app/lenticular-%E6%87%90%E3%81%8B%E3%81%97%E3%81%84-%E8%A7%92%E5%BA%A6%E3%81%A7%E5%A4%89%E3%82%8F%E3%82%8B%E7%B5%B5-%E3%82%92%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%A7/id6816585891"]}</script>
 </head>
 <body>
@@ -40,6 +40,7 @@
       <a href="../../index.html#apps">アプリ</a>
       <a href="../../index.html#web">Web</a>
       <a href="../../index.html#tools">ツール</a>
+      <button class="nav-news" type="button" aria-haspopup="dialog" aria-controls="news-pop" data-latest="2026-12-03" aria-label="お知らせ（1件）"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="nav-news-label">お知らせ</span><span class="news-badge" aria-hidden="true">1</span></button>
       <a class="nav-x" href="https://x.com/tiritara_dev" target="_blank" rel="noopener" aria-label="X（@tiritara_dev）"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg></a>
     </nav>
   </div>
@@ -155,5 +156,27 @@
     </nav>
   </div>
 </footer>
+<div class="news-pop" id="news-pop" hidden>
+  <div class="news-backdrop" data-news-close></div>
+  <div class="news-panel" role="dialog" aria-modal="true" aria-labelledby="news-pop-title">
+    <div class="news-panel-head">
+      <p id="news-pop-title"><span class="eyebrow">News</span>お知らせ</p>
+      <button type="button" class="news-close" data-news-close aria-label="閉じる">×</button>
+    </div>
+    <div class="news-stack"><article class="news-card">
+      <img class="news-icon" src="../../assets/apps/nekogaippai/icon.webp" alt="" width="72" height="72">
+      <div class="news-main">
+        <p class="news-meta"><span class="news-kind">キャンペーン</span><time datetime="2026-12-03">2026.12.03</time></p>
+        <h3>「ねこがいっぱい」公開記念キャンペーン</h3>
+        <p>「猫人間」買い切り（2,500円相当）のプロモーションコードを、先着100名さまにプレゼントします。</p>
+        <ol class="news-steps"><li>X で @tiritara_dev をフォロー</li><li>キャンペーンのポストをリポスト</li><li>ポストへのリプライで Android / iPhone を教えてください</li></ol>
+        <div class="news-actions"><a class="news-btn" href="https://x.com/tiritara_dev/status/2128505721172148593" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg> キャンペーンのポストを見る ↗</a><a class="news-btn ghost" href="../../apps/nekogaippai/">アプリを見る</a></div>
+        <p class="news-note">コードは順番に X の DM でお送りします。100名に達した時点で終了です。</p>
+      </div>
+    </article></div>
+    
+  </div>
+</div>
+<script src="../../assets/news.js?v=6e3ab275" defer></script>
 </body>
 </html>
