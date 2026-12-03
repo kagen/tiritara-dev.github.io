@@ -172,11 +172,58 @@ def web_visual(site, prefix):
     return qr_art()
 
 
+def news_items(projects, app_slug=None):
+    """data/news.json のお知らせ。新しい順。app_slug を渡すとそのアプリのものだけ。"""
+    items = sorted(projects.get("news", []), key=lambda n: n["date"], reverse=True)
+    if app_slug:
+        items = [n for n in items if n.get("app") == app_slug]
+    return items
+
+
+def news_card(n, store, prefix):
+    """キャンペーンなど目立たせるお知らせのカード。"""
+    icon = ""
+    if n.get("app") and n["app"] in store:
+        icon = f'<img class="news-icon" src="{prefix}{store[n["app"]]["icon"]}" alt="" width="72" height="72">'
+    kind = "キャンペーン" if n.get("type") == "campaign" else "お知らせ"
+    status = '<span class="news-closed">終了しました</span>' if n.get("closed") else ""
+    steps = "".join(f"<li>{e(x)}</li>" for x in n.get("steps", []))
+    steps = f'<ol class="news-steps">{steps}</ol>' if steps else ""
+    actions = []
+    if n.get("link"):
+        actions.append(f'<a class="news-btn" href="{e(n["link"])}" target="_blank" rel="noopener">{ICON_X} {e(n.get("link_label", "詳しく見る"))} ↗</a>')
+    if n.get("app") and not prefix.endswith("../../"):
+        actions.append(f'<a class="news-btn ghost" href="{prefix}apps/{e(n["app"])}/">アプリを見る</a>')
+    note = f'<p class="news-note">{e(n["note"])}</p>' if n.get("note") else ""
+    return f"""<article class="news-card{' is-closed' if n.get('closed') else ''}">
+      {icon}
+      <div class="news-main">
+        <p class="news-meta"><span class="news-kind">{kind}</span><time datetime="{e(n['date'])}">{e(n['date'].replace('-', '.'))}</time>{status}</p>
+        <h3>{e(n['title'])}</h3>
+        <p>{e(n['text'])}</p>
+        {steps}
+        <div class="news-actions">{''.join(actions)}</div>
+        {note}
+      </div>
+    </article>"""
+
+
 def build_index(projects, store):
     apps, web, tools = projects["apps"], projects["web"], projects["tools"]
     n_ios = sum(1 for a in apps if a.get("ios"))
     n_android = sum(1 for a in apps if a.get("play"))
     cards = "\n".join(app_card(a, store, "") for a in apps)
+    news = news_items(projects)
+    news_section = ""
+    if news:
+        news_section = f"""
+<section class="section news" id="news">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">News</p><h2>お知らせ</h2></div></div>
+    {''.join(news_card(n, store, '') for n in news)}
+  </div>
+</section>
+"""
     web_cards = "\n".join(
         f"""<a class="web-card" href="web/{w['slug']}/">
   <div class="web-visual">{web_visual(w, '')}</div>
@@ -205,7 +252,7 @@ def build_index(projects, store):
     <a class="hero-x" href="{X_URL}" target="_blank" rel="noopener">{ICON_X.replace('width="16" height="16"', 'width="18" height="18"')}<span>{X_HANDLE} をフォロー</span></a>
   </div>
 </section>
-
+{news_section}
 <section class="section" id="apps">
   <div class="wrap">
     <div class="section-head">
@@ -414,6 +461,7 @@ def build_app(app, projects, store):
     </div>
     {store_buttons(app, s)}
   </section>
+  {''.join(news_card(n, store, prefix) for n in news_items(projects, slug))}
 </div>
 
 <section class="section" aria-label="スクリーンショット">
@@ -622,6 +670,8 @@ def build_sitemap(projects):
 def main():
     projects = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))
     store = json.loads((ROOT / "data/store.json").read_text(encoding="utf-8"))
+    news_path = ROOT / "data/news.json"
+    projects["news"] = json.loads(news_path.read_text(encoding="utf-8")) if news_path.exists() else []
     build_index(projects, store)
     for app in projects["apps"]:
         build_app(app, projects, store)
