@@ -8,7 +8,7 @@ tiritara.dev の開発者サイト（GitHub Pages）。アプリ・Web サービ
 - `apps/<slug>/` — アプリ詳細ページ（Google Play・App Store へのリンク付き）
 - `web/<slug>/` — Web サービス詳細ページ
 - `data/projects.json` — 掲載するアプリ・Web サービス・ツールの一覧（手で編集する）
-- `data/news.json` — トップの「お知らせ」とアプリページに出すお知らせ・キャンペーン（手で編集する。`app` を指定するとそのアプリのページにも表示。終わったら `closed: true` か項目を削除）
+- `data/news.json` — ヘッダーの「お知らせ」ボタンから開くカード（と、`app` を指定したアプリのページ）に出すお知らせ・キャンペーン（手で編集する。`app` を指定するとそのアプリのページにも表示。終わったら `closed: true` か項目を削除）
 - `data/store.json` — ストアから取得した説明文・バージョンなど（自動生成）
 - `assets/apps/<slug>/` — ストアから取得したアイコンとスクリーンショット（自動生成）
 - `assets/site.css` — 全ページ共通のスタイル
