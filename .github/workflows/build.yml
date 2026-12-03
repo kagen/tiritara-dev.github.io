@@ -1,0 +1,53 @@
+# data/ などを GitHub 上で編集して main に push したら、ページを作り直して公開する。
+# 毎日 0:05（日本時間）にも作り直し、期間（until）を過ぎたお知らせを「終了しました」にする。
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "tools/build.py"
+      - "assets/**"
+  schedule:
+    - cron: "5 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build pages
+        run: python3 tools/build.py
+
+      - name: Commit and publish if pages changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rebuild pages"
+          git push
+          # GITHUB_TOKEN での push では Pages のビルドが走らないことがあるので、明示的に依頼する
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

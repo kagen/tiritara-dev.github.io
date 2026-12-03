@@ -1,12 +1,28 @@
 [
   {
+    "date": "2026-12-04",
+    "start": "2026-12-04",
+    "until": "2027-01-03",
+    "type": "campaign",
+    "app": "redsheet",
+    "title": "「赤シート」プレミアム買い切りプレゼント",
+    "text": "「赤シート」のプレミアム（買い切り）のプロモーションコードを、先着100名さまにプレゼントします。",
+    "steps": ["X で @tiritara_dev をフォロー", "キャンペーンのポストをリポスト", "ポストへのリプライで Android / iPhone を教えてください"],
+    "note": "コードは順番に X の DM でお送りします。期間中でも、100名に達した時点で終了です。",
+    "link": "https://x.com/tiritara_dev",
+    "link_label": "X で @tiritara_dev を見る",
+    "closed": false
+  },
+  {
     "date": "2026-12-03",
+    "start": "2026-12-04",
+    "until": "2027-01-03",
     "type": "campaign",
     "app": "nekogaippai",
     "title": "「ねこがいっぱい」公開記念キャンペーン",
     "text": "「猫人間」買い切り（2,500円相当）のプロモーションコードを、先着100名さまにプレゼントします。",
     "steps": ["X で @tiritara_dev をフォロー", "キャンペーンのポストをリポスト", "ポストへのリプライで Android / iPhone を教えてください"],
-    "note": "コードは順番に X の DM でお送りします。100名に達した時点で終了です。",
+    "note": "コードは順番に X の DM でお送りします。期間中でも、100名に達した時点で終了です。",
     "link": "https://x.com/tiritara_dev/status/2128505721172148593",
     "link_label": "キャンペーンのポストを見る",
     "closed": false
