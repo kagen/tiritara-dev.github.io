@@ -218,6 +218,8 @@ def news_card(n, store, prefix, app_link=True):
         actions.append(f'<a class="news-btn" href="{e(n["link"])}" target="_blank" rel="noopener">{link_icon} {e(n.get("link_label", "詳しく見る"))} ↗</a>')
     if n.get("app") and app_link:
         actions.append(f'<a class="news-btn ghost" href="{prefix}apps/{e(n["app"])}/">アプリを見る</a>')
+    if n.get("x"):
+        actions.append(f'<a class="news-btn ghost" href="{e(n["x"])}" target="_blank" rel="noopener">{ICON_X} X のポストを見る ↗</a>')
     if n.get("video"):
         actions.append(f'<a class="news-btn ghost" href="{e(n["video"])}" target="_blank" rel="noopener">▶ 動画を見る ↗</a>')
     if n.get("web") in WEB and app_link:
