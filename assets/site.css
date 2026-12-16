@@ -865,6 +865,8 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
     transition: transform .2s, box-shadow .2s;
 }
 .web-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(118, 168, 255, 0.35); }
+.web-cta.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.web-cta.ghost:hover { box-shadow: none; border-color: var(--accent); }
 
 .shots {
     display: flex;
