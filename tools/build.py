@@ -26,6 +26,7 @@ X_HANDLE = "@tiritara_dev"
 ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg>'
 NEWS = []   # data/news.json（main で読み込む）
 STORE = {}  # data/store.json（main で読み込む）
+WEB = {}    # data/projects.json の web（slug ごと。main で読み込む）
 ICON_BELL = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
 GA_ID = "G-RM99KGWLQQ"  # Google アナリティクス（tiritara.dev プロパティ）
 
@@ -187,11 +188,21 @@ def news_items(projects, app_slug=None):
     return items
 
 
+def news_icon(n):
+    """お知らせに添えるアイコン。アプリならストアのアイコン、Web サービスならその icon。"""
+    if n.get("app") and n["app"] in STORE:
+        return STORE[n["app"]]["icon"]
+    if n.get("web") in WEB:
+        return WEB[n["web"]].get("icon", "")
+    return ""
+
+
 def news_card(n, store, prefix, app_link=True):
     """キャンペーンなど目立たせるお知らせのカード。"""
     icon = ""
-    if n.get("app") and n["app"] in store:
-        icon = f'<img class="news-icon" src="{prefix}{store[n["app"]]["icon"]}" alt="" width="72" height="72">'
+    src = news_icon(n)
+    if src:
+        icon = f'<img class="news-icon" src="{prefix}{src}" alt="" width="72" height="72">'
     kind = "キャンペーン" if n.get("type") == "campaign" else "お知らせ"
     status = '<span class="news-closed">終了しました</span>' if n.get("closed") else ""
     period = ""
@@ -202,9 +213,15 @@ def news_card(n, store, prefix, app_link=True):
     steps = f'<ol class="news-steps">{steps}</ol>' if steps else ""
     actions = []
     if n.get("link"):
-        actions.append(f'<a class="news-btn" href="{e(n["link"])}" target="_blank" rel="noopener">{ICON_X} {e(n.get("link_label", "詳しく見る"))} ↗</a>')
+        is_x = re.match(r"https?://(www\.)?(x|twitter)\.com/", n["link"])
+        link_icon = ICON_X if is_x else ICON_GLOBE.replace("<svg", '<svg width="16" height="16"', 1)
+        actions.append(f'<a class="news-btn" href="{e(n["link"])}" target="_blank" rel="noopener">{link_icon} {e(n.get("link_label", "詳しく見る"))} ↗</a>')
     if n.get("app") and app_link:
         actions.append(f'<a class="news-btn ghost" href="{prefix}apps/{e(n["app"])}/">アプリを見る</a>')
+    if n.get("video"):
+        actions.append(f'<a class="news-btn ghost" href="{e(n["video"])}" target="_blank" rel="noopener">▶ 動画を見る ↗</a>')
+    if n.get("web") in WEB and app_link:
+        actions.append(f'<a class="news-btn ghost" href="{prefix}web/{e(n["web"])}/">紹介を見る</a>')
     note = f'<p class="news-note">{e(n["note"])}</p>' if n.get("note") else ""
     return f"""<article class="news-card{' is-closed' if n.get('closed') else ''}">
       {icon}
@@ -249,8 +266,9 @@ def news_ui(prefix):
         rows = []
         for i, n in enumerate(items[:n_open]):
             icon = ""
-            if n.get("app") and n["app"] in STORE:
-                icon = f'<img src="{prefix}{STORE[n["app"]]["icon"]}" alt="" width="36" height="36">'
+            src = news_icon(n)
+            if src:
+                icon = f'<img src="{prefix}{src}" alt="" width="36" height="36">'
             kind = "キャンペーン" if n.get("type") == "campaign" else "お知らせ"
             rows.append(
                 f'<button type="button" class="ticker-item" data-index="{i}">{icon}'
@@ -570,8 +588,11 @@ def build_app(app, projects, store):
 def build_web(site, projects):
     slug = site["slug"]
     prefix = "../../"
+    video_btn = ""
+    if site.get("video"):
+        video_btn = f'<a class="web-cta ghost" href="{e(site["video"])}" target="_blank" rel="noopener">▶ プロモーション動画 ↗</a>'
     if site.get("url"):
-        cta = f'<div class="store-buttons"><a class="web-cta" href="{e(site["url"])}" target="_blank" rel="noopener">{ICON_GLOBE.replace("<svg", "<svg width=20 height=20")} サイトを開く ↗</a></div>'
+        cta = f'<div class="store-buttons"><a class="web-cta" href="{e(site["url"])}" target="_blank" rel="noopener">{ICON_GLOBE.replace("<svg", "<svg width=20 height=20")} サイトを開く ↗</a>{video_btn}</div>'
     else:
         cta = (
             f'<div class="store-buttons"><a class="web-cta" href="mailto:{CONTACT}?subject={e(site["name"])}%20について">導入について問い合わせる</a></div>'
@@ -744,6 +765,7 @@ def main():
             n["closed"] = True
     NEWS[:] = projects["news"]
     STORE.update(store)
+    WEB.update({w["slug"]: w for w in projects["web"]})
     build_index(projects, store)
     for app in projects["apps"]:
         build_app(app, projects, store)

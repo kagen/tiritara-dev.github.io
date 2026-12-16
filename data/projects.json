@@ -229,9 +229,45 @@
       "category": "ボードゲーム",
       "play": "com.tiritara.chinesechess",
       "ios": "6822314538"
+    },
+    {
+      "slug": "handfate",
+      "name": "AI手相",
+      "tagline": "手のひらを撮るだけで、手相を鑑定",
+      "genre": "life",
+      "category": "ライフスタイル",
+      "play": "com.tiritara.handfate",
+      "ios": "6845396746"
+    },
+    {
+      "slug": "marketore",
+      "name": "マーケトレ",
+      "tagline": "架空の株式市場で、10年分の相場を2週間で体験",
+      "genre": "game",
+      "category": "シミュレーション",
+      "play": "com.tiritara.marketore",
+      "ios": "6843843554"
     }
   ],
   "web": [
+    {
+      "slug": "memoris",
+      "name": "メモリス霊園",
+      "tagline": "いつでもどこからでもお墓参りができる、3D のバーチャル霊園",
+      "url": "https://memoris-reien.com/",
+      "image": "assets/web/memoris/ogp.jpg",
+      "icon": "assets/web/memoris/icon.png",
+      "stack": ["Three.js", "Cloudflare Workers", "D1", "R2", "Stripe"],
+      "summary": "パソコンやスマホのブラウザから、いつでもどこからでもお墓参りができる 3D の霊園です。最初に公開した霊園「想いじるし」では、現実の時刻と天気がそのまま霊園の空に流れます。",
+      "features": [
+        ["歩いて、お参りする", "3D の霊園の中を自由に歩けます。花・線香・お掃除などのお墓参りは、ログインなしでできます。"],
+        ["空は現実とつながっている", "いまの時刻と天気が、そのまま霊園の空に流れます。夜には提灯をともして歩けます。"],
+        ["自分のお墓を建てる", "空いている区画を選んで購入し、ご自分のお墓を建てることもできます。"],
+        ["安心して使える工夫", "ログインは購入と通報のときだけ（Google・LINE・Apple）。通報が集まった内容は自動で隠れます。"],
+        ["ペット霊園も準備中", "2つ目の霊園として、ペットのための「肉球宇宙」を準備しています。"]
+      ],
+      "video": "https://www.youtube.com/watch?v=L6HJzyuHUJc"
+    },
     {
       "slug": "emakake",
       "name": "絵馬掛け",
