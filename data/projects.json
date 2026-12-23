@@ -142,6 +142,14 @@
       "play": "com.tiritara.tenkeirin"
     },
     {
+      "slug": "shinen",
+      "name": "深淵から見てる",
+      "tagline": "糸を登ってくるのは人間か、化け物か。見極め和風ホラー",
+      "genre": "game",
+      "category": "ホラー",
+      "ios": "6849848279"
+    },
+    {
       "slug": "kotodama-quest",
       "name": "コトダマクエスト",
       "tagline": "マイクに叫んだ言葉が技になる、レトロRPG",
