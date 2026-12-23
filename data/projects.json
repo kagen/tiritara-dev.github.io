@@ -131,7 +131,17 @@
       "tagline": "今年を表す漢字一文字を、手書きで投稿",
       "genre": "life",
       "category": "ソーシャル",
-      "play": "com.tiritara.minnanoichiji"
+      "play": "com.tiritara.minnanoichiji",
+      "ios": "6847660495"
+    },
+    {
+      "slug": "nikukyu",
+      "name": "肉球の宇宙（そら）",
+      "tagline": "ポケットの中で会いに行ける、3D のペット霊園",
+      "genre": "life",
+      "category": "ライフスタイル",
+      "play": "com.tiritara.nikukyu",
+      "ios": "6849102348"
     },
     {
       "slug": "tenkeirin",
@@ -272,7 +282,7 @@
         ["空は現実とつながっている", "いまの時刻と天気が、そのまま霊園の空に流れます。夜には提灯をともして歩けます。"],
         ["自分のお墓を建てる", "空いている区画を選んで購入し、ご自分のお墓を建てることもできます。"],
         ["安心して使える工夫", "ログインは購入と通報のときだけ（Google・LINE・Apple）。通報が集まった内容は自動で隠れます。"],
-        ["ペット霊園も準備中", "2つ目の霊園として、ペットのための「肉球宇宙」を準備しています。"]
+        ["ペットの霊園も公開中", "2つ目の霊園「肉球の宇宙（そら）」では、いぬ・ねこ・なかまたちのお墓にお参りできます。Android・iPhone のアプリもあります。"]
       ],
       "video": "https://www.youtube.com/watch?v=L6HJzyuHUJc"
     },
