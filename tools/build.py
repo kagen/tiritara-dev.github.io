@@ -130,6 +130,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
       <a href="{X_URL}" target="_blank" rel="noopener">X</a>
       <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
       <a href="{PRIVACY_ANDROID}" target="_blank" rel="noopener">プライバシーポリシー</a>
+      <a href="{prefix}about/">About us</a>
       <a href="{prefix}contact/">お問い合わせ</a>
     </nav>
   </div>
@@ -743,8 +744,68 @@ def build_contact():
     out.write_text(html, encoding="utf-8")
 
 
+def build_about(projects):
+    """運営者情報ページ（about/）。個人の氏名・自宅住所・電話番号は載せない（運営者の希望）。"""
+    prefix = "../"
+    mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+    apps, webs = projects["apps"], projects["web"]
+    rows = [
+        ("名称 / Brand", "tiritara.dev"),
+        ("屋号 / Business name", "vbapro"),
+        ("事業形態 / Type", "個人事業"),
+        ("開業 / Established", "2026年2月11日"),
+        ("事業内容 / Business", "ソフトウェアの開発<br>ホームページの作成"),
+        ("D-U-N-S® Number", "700576783"),
+        ("メール", mail),
+        ("X", f'<a href="{X_URL}" target="_blank" rel="noopener">{X_HANDLE}</a>'),
+    ]
+    info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+    web_list = "".join(
+        f'<li><a href="{prefix}web/{w["slug"]}/">{e(w["name"])}</a>：{e(w["tagline"])}</li>' for w in webs
+    )
+    body = f"""<div class="wrap">
+  <a class="back" href="{prefix}index.html">← トップ</a>
+  <section class="detail-hero">
+    <div class="detail-head">
+      <div>
+        <p class="eyebrow">About us</p>
+        <h1>tiritara.dev について</h1>
+        <p class="lead">毎日のちょっとした不便をなくすツールから、気軽に遊べるゲームまで。Android・iOS アプリと Web サービスを企画・開発・運営しています。</p>
+      </div>
+    </div>
+    <div class="store-buttons"><a class="web-cta" href="{prefix}index.html#apps">アプリを見る</a><a class="web-cta ghost" href="{prefix}contact/">お問い合わせ</a></div>
+  </section>
+</div>
+
+<section class="section" style="padding-top:40px">
+  <div class="wrap detail-body">
+    <article class="prose">
+      <h3>つくっているもの</h3>
+      <p>スマートフォン向けのアプリを {len(apps)} 本（Android {sum(1 for a in apps if a.get("play"))} 本・iOS {sum(1 for a in apps if a.get("ios"))} 本）公開しています。Web サービスは次の {len(webs)} つです。</p>
+      <ul>{web_list}</ul>
+      <h3>運営</h3>
+      <p>tiritara.dev は、個人事業「vbapro」が運営するアプリ・Web サービスのブランドです。</p>
+      <h3>About us (English)</h3>
+      <p>tiritara.dev is the app and web service brand of vbapro, an independent software business based in Japan. We design, develop and operate mobile apps for Android and iOS, along with web services. For inquiries, please email {mail}.</p>
+    </article>
+    <dl class="info">{info}</dl>
+  </div>
+</section>"""
+    html = page(
+        title="tiritara.dev について（About us） | tiritara.dev",
+        description="tiritara.dev の運営者情報。Android・iOS アプリと Web サービスを企画・開発・運営しています。",
+        prefix=prefix,
+        body=body,
+        canonical="about/",
+        og_image="tiritara_logo_t.png",
+    )
+    out = ROOT / "about" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
 def build_sitemap(projects):
-    urls = ["", "contact/"] + [f"apps/{a['slug']}/" for a in projects["apps"]] + [f"web/{w['slug']}/" for w in projects["web"]]
+    urls = ["", "about/", "contact/"] + [f"apps/{a['slug']}/" for a in projects["apps"]] + [f"web/{w['slug']}/" for w in projects["web"]]
     today = date.today().isoformat()
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
     (ROOT / "sitemap.xml").write_text(
@@ -773,9 +834,10 @@ def main():
         build_app(app, projects, store)
     for site in projects["web"]:
         build_web(site, projects)
+    build_about(projects)
     build_contact()
     build_sitemap(projects)
-    print("built", 2 + len(projects["apps"]) + len(projects["web"]), "pages")
+    print("built", 3 + len(projects["apps"]) + len(projects["web"]), "pages")
 
 
 if __name__ == "__main__":
