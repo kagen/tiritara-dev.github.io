@@ -37,9 +37,18 @@
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
 
-  // 浮かべるのは配置を用意してある数まで（一覧の上から順）。残りは最初から一覧に表示する
+  // 浮かべるのは配置を用意してある数まで。どのアプリにも出番があるよう、開くたびにランダムに選ぶ。
+  // 選ばれなかったものは最初から一覧に表示する
   var maxFlyers = Math.min(SLOTS.length * 2, CLOUD.length);
-  var flyers = cards.slice(0, maxFlyers).map(function (card, i) {
+  function shuffled(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  var flyers = shuffled(cards).slice(0, maxFlyers).map(function (card, i) {
     var icon = card.querySelector('.app-icon');
     icon.classList.add('fly-target');
     var a = document.createElement('a');
