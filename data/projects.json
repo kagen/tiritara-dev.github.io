@@ -313,6 +313,12 @@
       "image": "assets/web/emakake/ogp.png",
       "stack": ["Firebase Hosting", "Firestore", "Cloud Functions", "App Check"],
       "summary": "ことしの抱負や目標を絵馬に書いて掛け、みんなで「応援してます」を届け合うWebサービスです。登録不要・無料で使えます。",
+      "shots": [
+        ["assets/web/emakake/board.jpg", "みんなの抱負が、絵馬になって並びます"],
+        ["assets/web/emakake/write.jpg", "40字までの抱負を書いて、絵柄と印を選ぶだけ"],
+        ["assets/web/emakake/cheer.jpg", "気になった絵馬に、3種類の応援を届けられます"]
+      ],
+      "shots_note": "画面の絵馬・お名前・数字は、見本用の架空のものです。",
       "features": [
         ["書いて、掛ける", "手書きや文字で抱負を書き、干支の絵柄の絵馬を選んでオンラインの絵馬掛けに掛けられます。"],
         ["みんなで応援", "ほかの人の絵馬に「応援してます」を届けられます。応援の数はサーバー側で集計しています。"],
