@@ -1006,3 +1006,30 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* お問い合わせフォーム */
+#inquiry { scroll-margin-top: 80px; }
+.contact-box { max-width: 760px; margin: 0 auto; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.contact-box h2 { margin: 0 0 6px; }
+.contact-box > p { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.contact-form[hidden], .form-done[hidden] { display: none; }
+.contact-form label { display: block; font-size: 14px; font-weight: 600; }
+.contact-form .wide { grid-column: 1 / -1; }
+.contact-form em { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #c2410c; color: #fff; font-size: 11px; font-style: normal; }
+.contact-form :is(input, select, textarea) { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--faint); border-radius: 12px; background: var(--surface-solid); color: var(--text); font: inherit; font-weight: 400; font-size: 16px; }
+.contact-form select { height: 52px; }
+.contact-form textarea { min-height: 130px; resize: vertical; }
+.contact-form button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.contact-form button:disabled { opacity: 0.6; cursor: wait; }
+.contact-form .form-check { min-height: 65px; }
+.contact-form .form-status { margin: 0; font-size: 14px; font-weight: 600; }
+.contact-form .form-status:empty { display: none; }
+.contact-box .form-privacy { margin: 22px 0 0; font-size: 13px; line-height: 1.8; }
+.contact-box a { color: var(--accent); }
+.form-done { padding: 22px; border: 1px solid var(--line-strong); border-radius: 14px; outline: none; }
+.form-done b { display: block; font-size: 18px; }
+@media (max-width: 640px) {
+    .contact-box { padding: 24px 18px; }
+    .contact-form { grid-template-columns: minmax(0, 1fr); }
+}

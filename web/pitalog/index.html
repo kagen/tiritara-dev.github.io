@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=33f8da74">
-
+<link rel="stylesheet" href="../../assets/site.css?v=f0ed3f63">
+<script src="../../assets/contact-form.js?v=3ad7ce99" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -58,7 +58,7 @@
       </div>
     </div>
     <ul class="highlights"><li>中小企業に最適</li><li>買い切り20万円（税抜）</li><li>PC100台まで</li><li>1年間の更新・修正込み</li><li>サーバー不要</li><li>GoogleアカウントでOK</li></ul>
-    <div class="store-buttons"><a class="web-cta" href="mailto:tiritara.dev@gmail.com?subject=ピタログ（PITALOG）%20について">導入について問い合わせる</a></div><p class="store-note">メールサポートは任意で、1社 月800円（税抜）。Windows 10 / 11 対応。導入の進め方も、お気軽にお問い合わせください。</p>
+    <div class="store-buttons"><a class="web-cta" href="#inquiry">導入について問い合わせる</a></div><p class="store-note">メールサポートは任意で、1社 月800円（税抜）。Windows 10 / 11 対応。導入の進め方も、お気軽にお問い合わせください。</p>
   </section>
 </div>
 
@@ -84,6 +84,27 @@
       <ul class="features"><li><b>サーバーの用意は不要</b><span>記録は自社のGoogleドライブに保存します。サーバーを買うことも、保守することもありません。</span></li><li><b>利用状況の記録</b><span>使っているアプリとウィンドウのタイトルを記録し、日ごと・PCごとに利用時間をまとめます。</span></li><li><b>PCの資産情報</b><span>機種、OS、Office、インストール済みアプリを定期的に集めます。CSVにも出力できます。</span></li><li><b>USBストレージの検知</b><span>USBメモリーなどの挿入と取り外しを、機種や容量と一緒に記録します。</span></li><li><b>簡単に導入</b><span>導入ウィザードのボタンで初期設定を進められます。新しい版は、各PCに自動で届きます（更新の提供は購入から1年間）。</span></li><li><b>余計なものは記録しない</b><span>キー入力、画面の画像、ファイルの中身、閲覧したページのURLは記録しません。</span></li><li><b>社員への周知が前提です</b><span>ウィンドウのタイトルに個人的な内容が含まれることがあります。導入前に、目的・内容・見る人を社内で周知してください。</span></li></ul>
     </article>
     <dl class="info"><div><dt>種類</dt><dd>業務システム（Windows）</dd></div><div><dt>技術</dt><dd>C# / .NET / Google Apps Script / PowerShell</dd></div><div><dt>開発者</dt><dd>tiritara.dev</dd></div></dl>
+  </div>
+</section>
+
+<section class="section" id="inquiry" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2 class="h-sub">導入のご相談・お問い合わせ</h2>
+      <p>「うちの会社でも使える？」という段階でも、お気軽にどうぞ。メールでお返事します。</p>
+      <form class="contact-form" data-contact-form data-product="pitalog" data-sitekey="0x4AAAAAAG_Zg2VDtwnVv6k0" action="https://tiritara-contact.thetruthofyi.workers.dev/inquiry" method="post">
+        <label>会社名<em>必須</em><input name="company" required maxlength="100" autocomplete="organization"></label>
+        <label>お名前<em>必須</em><input name="name" required maxlength="60" autocomplete="name"></label>
+        <label>メールアドレス<em>必須</em><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label>PCの台数<select name="pcs"><option value="">選択してください</option><option>1〜10台</option><option>11〜30台</option><option>31〜50台</option><option>51〜100台</option><option>101台以上</option></select></label>
+        <label class="wide">ご相談内容<textarea name="message" maxlength="2000"></textarea></label>
+        <div class="form-check wide"></div>
+        <p class="form-status wide" role="status"></p>
+        <div class="wide"><button class="web-cta" type="submit">この内容で送信する</button></div>
+      </form>
+      <div class="form-done" tabindex="-1" hidden><b>お問い合わせを受け付けました</b>ありがとうございます。ご入力のメールアドレスにお返事します。</div>
+      <p class="form-privacy">ご入力の内容は、お問い合わせへの対応だけに使い、受付の控えは1年後に自動で削除します。送信と保存には Cloudflare、メールの受信には Gmail を使っています。<br>メールでのご連絡も受け付けています：<a href="mailto:tiritara.dev@gmail.com?subject=ピタログ（PITALOG）%20について">tiritara.dev@gmail.com</a></p>
+    </div>
   </div>
 </section>
 
