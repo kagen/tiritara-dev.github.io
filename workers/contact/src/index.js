@@ -1,6 +1,20 @@
 // お問い合わせフォームの受付。控えを D1 に残してから、運営者にメールで知らせる
-const PRODUCTS = { pitalog: "ピタログ（PITALOG）" };
-const PCS = ["", "1〜10台", "11〜30台", "31〜50台", "51〜100台", "101台以上"];
+// 製品ごとの任意項目。配列は選択肢、数値は自由入力の最大文字数
+const PRODUCTS = {
+  pitalog: {
+    name: "ピタログ（PITALOG）",
+    options: { pcs: ["1〜10台", "11〜30台", "31〜50台", "51〜100台", "101台以上"] },
+  },
+  qrkintai: {
+    name: "QR勤怠",
+    options: {
+      people: ["1〜10人", "11〜30人", "31〜50人", "51〜100人", "101人以上"],
+      timing: ["すぐに", "3か月以内", "6か月以内", "1年以内", "未定"],
+      phone: 30,
+    },
+  },
+};
+const OPTION_LABELS = { pcs: "PCの台数", people: "利用人数", timing: "希望導入時期", phone: "電話番号" };
 const LIMITS = { company: 100, name: 60, email: 200, message: 2000 };
 
 const oneLine = (v) => String(v ?? "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim();
@@ -14,15 +28,19 @@ export function validate(input) {
     company: oneLine(src.company),
     name: oneLine(src.name),
     email: oneLine(src.email),
-    pcs: oneLine(src.pcs),
     message: multiLine(src.message),
   };
+  for (const k of Object.keys(OPTION_LABELS)) d[k] = oneLine(src[k]);
   const bad = [];
-  if (!Object.hasOwn(PRODUCTS, d.product)) bad.push("product");
+  const product = Object.hasOwn(PRODUCTS, d.product) ? PRODUCTS[d.product] : null;
+  if (!product) bad.push("product");
   for (const k of ["company", "name", "email"]) if (!d[k]) bad.push(k);
   for (const [k, max] of Object.entries(LIMITS)) if (d[k].length > max && !bad.includes(k)) bad.push(k);
   if (d.email && !/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]+$/.test(d.email) && !bad.includes("email")) bad.push("email");
-  if (!PCS.includes(d.pcs)) bad.push("pcs");
+  for (const k of Object.keys(OPTION_LABELS)) {
+    const rule = product?.options[k];
+    if (d[k] && !(Array.isArray(rule) ? rule.includes(d[k]) : d[k].length <= (rule ?? 0))) bad.push(k);
+  }
   return { data: d, bad };
 }
 
@@ -38,20 +56,21 @@ async function human(token, env) {
 
 async function notify(row, env) {
   const when = new Date(row.created_at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" });
+  const product = PRODUCTS[row.product];
   await env.EMAIL.send({
     from: { email: env.MAIL_FROM, name: "tiritara.dev お問い合わせ" },
     to: env.MAIL_TO,
     replyTo: row.email,
-    subject: `【${PRODUCTS[row.product]}】${row.company} 様からのお問い合わせ`,
+    subject: `【${product.name}】${row.company} 様からのお問い合わせ`,
     text: [
       "ホームページのフォームから、お問い合わせが届きました。",
       "このメールに返信すると、お客様に直接届きます。",
       "",
-      `製品：${PRODUCTS[row.product]}`,
+      `製品：${product.name}`,
       `会社名：${row.company}`,
       `お名前：${row.name}`,
       `メール：${row.email}`,
-      `PCの台数：${row.pcs || "（未選択）"}`,
+      ...Object.keys(product.options).map((k) => `${OPTION_LABELS[k]}：${row[k] || "（未記入）"}`),
       `受付日時：${when}`,
       "",
       "ご相談内容：",
@@ -63,11 +82,13 @@ async function notify(row, env) {
 
 export default {
   async fetch(request, env, ctx) {
-    const headers = { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN, Vary: "Origin", "Cache-Control": "no-store" };
+    const origin = request.headers.get("Origin");
+    const allowed = env.ALLOWED_ORIGINS.split(",").includes(origin);
+    const headers = { ...(allowed && { "Access-Control-Allow-Origin": origin }), Vary: "Origin", "Cache-Control": "no-store" };
     const reply = (status, body) => Response.json(body, { status, headers });
 
     if (new URL(request.url).pathname !== "/inquiry") return reply(404, { error: "not_found" });
-    if (request.headers.get("Origin") !== env.ALLOWED_ORIGIN) return reply(403, { error: "origin" });
+    if (!allowed) return reply(403, { error: "origin" });
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
@@ -94,9 +115,9 @@ export default {
 
       const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...data };
       await env.DB.prepare(
-        "INSERT INTO inquiries (id, created_at, product, company, name, email, pcs, message) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+        "INSERT INTO inquiries (id, created_at, product, company, name, email, message, pcs, people, timing, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       )
-        .bind(row.id, row.created_at, row.product, row.company, row.name, row.email, row.pcs, row.message)
+        .bind(row.id, row.created_at, row.product, row.company, row.name, row.email, row.message, row.pcs, row.people, row.timing, row.phone)
         .run();
       // 控えは残っているので、メールの失敗はお客様に見せない（毎日の処理で再送する）
       ctx.waitUntil(notify(row, env).catch((err) => console.error("notify failed", row.id, err.code || err.message)));
