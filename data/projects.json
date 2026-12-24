@@ -2,7 +2,7 @@
   "apps": [
     {
       "slug": "globenews",
-      "name": "くるくる地球ニュース",
+      "name": "くるくるニュース",
       "tagline": "地球儀を回して、世界のニュースを場所と一緒に",
       "genre": "life",
       "category": "ニュース",
@@ -101,7 +101,7 @@
     },
     {
       "slug": "bear-alert",
-      "name": "Bear Alert",
+      "name": "熊鈴・熊よけ Bear Alert",
       "tagline": "熊よけの警報音・フラッシュ・緊急撮影をすぐに",
       "genre": "life",
       "category": "ツール",
@@ -110,7 +110,7 @@
     },
     {
       "slug": "lenticular",
-      "name": "Lenticular",
+      "name": "レンチキュラー Lenticular",
       "tagline": "傾けると絵が変わる、懐かしいレンチキュラーをスマホで",
       "genre": "life",
       "category": "エンタメ",
