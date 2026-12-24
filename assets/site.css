@@ -431,12 +431,24 @@ html.news-locked { overflow: hidden; }
     from { transform: translateX(-78%) translateY(-18px) rotateY(28deg) rotateZ(-14deg); opacity: .4; }
 }
 .news-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 46px; }
+.news-stage { position: relative; }
 .news-prev, .news-next {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 1px solid var(--line); background: var(--surface-solid); color: var(--text);
-    font-size: 16px; cursor: pointer; transition: transform .2s;
+    display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0; border-radius: 50%;
+    border: 1px solid var(--line-strong); background: var(--surface-solid); color: var(--text);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+    cursor: pointer; transition: background .2s, color .2s, border-color .2s;
 }
-.news-prev:hover, .news-next:hover { transform: scale(1.08); }
+.news-prev svg, .news-next svg { display: block; transition: transform .2s; }
+.news-prev:hover, .news-next:hover { background: linear-gradient(135deg, #2f6fe4, #8c5af0); border-color: transparent; background-origin: border-box; color: #fff; }
+.news-prev:hover svg { transform: translateX(-2px); }
+.news-next:hover svg { transform: translateX(2px); }
+/* 横に余白がある画面では、矢印をカードの両側の真ん中に置く（狭い画面ではドットの両隣） */
+@media (min-width: 740px) {
+    .news-prev, .news-next { position: absolute; top: calc(var(--stack-h, 480px) / 2 - 26px); width: 52px; height: 52px; z-index: 100; }
+    .news-prev { left: -76px; }
+    .news-next { right: -76px; }
+}
 .news-dots { display: flex; gap: 8px; }
 .news-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line-strong); cursor: pointer; transition: width .3s, background .3s; }
 .news-dot.is-active { width: 22px; background: var(--text); }
@@ -446,7 +458,7 @@ html.news-locked { overflow: hidden; }
     .news-panel { top: 68px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .nav-news svg, .news-pop .news-card, .news-panel, .news-backdrop { animation: none !important; transition: none !important; }
+    .nav-news svg, .news-pop .news-card, .news-panel, .news-backdrop, .news-prev svg, .news-next svg { animation: none !important; transition: none !important; }
 }
 
 /* ---------- 浮遊アイコン（assets/hero-fly.js） ---------- */
