@@ -315,7 +315,7 @@ def build_index(projects, store):
         f"""<a class="web-card" href="web/{w['slug']}/">
   <div class="web-visual">{web_visual(w, '')}</div>
   <div class="web-body"><h3>{e(w['name'])}</h3><p>{e(w['tagline'])}</p>
-  <ul class="tags">{''.join(f'<li>{e(t)}</li>' for t in w['stack'])}</ul></div>
+  <ul class="tags">{''.join(f'<li>{e(t)}</li>' for t in w.get('highlights', w['stack']))}</ul></div>
 </a>"""
         for w in web
     )
@@ -611,6 +611,23 @@ def build_web(site, projects):
     rows.append(("開発者", "tiritara.dev"))
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
     others = [w for w in projects["web"] if w["slug"] != slug]
+    icon = f'<img class="detail-icon" src="{prefix}{e(site["icon"])}" alt="{e(site["name"])} のアイコン" width="128" height="128">' if site.get("icon") else ""
+    highlights = "".join(f"<li>{e(t)}</li>" for t in site.get("highlights", []))
+    highlights = f'<ul class="highlights">{highlights}</ul>' if highlights else ""
+    # 画面の写真（shots: [画像, 説明]）。実在の会社や社員の情報が写らないよう、架空のデータで撮ったものを使う
+    shots = "".join(
+        f'<figure><img src="{prefix}{e(src)}" alt="{e(cap)}" loading="lazy" width="1200" height="600"><figcaption>{e(cap)}</figcaption></figure>'
+        for src, cap in site.get("shots", [])
+    )
+    if shots:
+        shots = f"""<section class="section" style="padding-top:0" aria-label="画面">
+  <div class="wrap">
+    <h2 class="h-sub">実際の画面</h2>
+    <div class="web-shots">{shots}</div>
+    <p class="store-note">画面の会社名と社員は、架空のものです。</p>
+  </div>
+</section>
+"""
     other_cards = "\n".join(
         f"""<a class="web-card" href="{prefix}web/{w['slug']}/"><div class="web-visual">{web_visual(w, prefix)}</div>
 <div class="web-body"><h3>{e(w['name'])}</h3><p>{e(w['tagline'])}</p></div></a>"""
@@ -621,12 +638,14 @@ def build_web(site, projects):
   <a class="back" href="{prefix}index.html#web">← Web サービス一覧</a>
   <section class="detail-hero">
     <div class="detail-head">
+      {icon}
       <div>
         <p class="eyebrow">Web service</p>
         <h1>{e(site['name'])}</h1>
         <p class="lead">{e(site['tagline'])}</p>
       </div>
     </div>
+    {highlights}
     {cta}
   </section>
 </div>
@@ -637,6 +656,7 @@ def build_web(site, projects):
   </div>
 </section>
 
+{shots}
 <section class="section" style="padding-top:0">
   <div class="wrap detail-body">
     <article class="prose">
