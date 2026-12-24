@@ -604,7 +604,7 @@ def build_web(site, projects):
             f'<p class="store-note">{e(site.get("note", ""))}</p>'
         )
     features = "".join(f"<li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in site["features"])
-    rows = [("種類", "Web サービス"), ("技術", e(" / ".join(site["stack"])))]
+    rows = [("種類", e(site.get("kind", "Web サービス"))), ("技術", e(" / ".join(site["stack"])))]
     if site.get("url"):
         host = re.sub(r"^https?://|/$", "", site["url"])
         rows.append(("URL", f'<a href="{e(site["url"])}" target="_blank" rel="noopener">{e(host)}</a>'))
@@ -640,7 +640,7 @@ def build_web(site, projects):
     <div class="detail-head">
       {icon}
       <div>
-        <p class="eyebrow">Web service</p>
+        <p class="eyebrow">{"Business system" if site.get("kind") else "Web service"}</p>
         <h1>{e(site['name'])}</h1>
         <p class="lead">{e(site['tagline'])}</p>
       </div>
