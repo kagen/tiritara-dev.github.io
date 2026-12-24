@@ -363,11 +363,12 @@ body.has-ticker.fly-cloud .hero { padding-top: 210px; }
     .news-ticker, .ticker-item { transition: none !important; }
 }
 html.news-locked { overflow: hidden; }
-.news-pop { position: fixed; inset: 0; z-index: 100; overflow-y: auto; }
+/* 後ろのカードは傾いて横にはみ出すので、横には動かないようにする（スワイプで画面ごとずれるのを防ぐ） */
+.news-pop { position: fixed; inset: 0; z-index: 100; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; }
 .news-pop .news-panel { margin-bottom: 32px; }
 .news-pop[hidden] { display: none; }
 .news-backdrop {
-    position: absolute; inset: 0;
+    position: fixed; inset: 0;
     background: color-mix(in srgb, var(--bg) 55%, transparent);
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     opacity: 0; transition: opacity .25s;
