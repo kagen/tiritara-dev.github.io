@@ -8,7 +8,6 @@ CREATE TABLE IF NOT EXISTS inquiries (
   pcs TEXT NOT NULL DEFAULT '',
   people TEXT NOT NULL DEFAULT '',
   timing TEXT NOT NULL DEFAULT '',
-  phone TEXT NOT NULL DEFAULT '',
   message TEXT NOT NULL,
   mailed INTEGER NOT NULL DEFAULT 0
 );
