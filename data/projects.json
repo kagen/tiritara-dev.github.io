@@ -271,10 +271,10 @@
   "web": [
     {
       "slug": "memoris",
-      "name": "メモリス霊園",
+      "name": "メモリス霊園「想いじるし」",
       "tagline": "いつでもどこからでもお墓参りができる、3D のバーチャル霊園",
       "url": "https://memoris-reien.com/",
-      "image": "assets/web/memoris/ogp.jpg",
+      "image": "assets/web/memoris/graves.jpg",
       "icon": "assets/web/memoris/icon.png",
       "stack": ["Three.js", "Cloudflare Workers", "D1", "R2", "Stripe"],
       "summary": "パソコンやスマホのブラウザから、いつでもどこからでもお墓参りができる 3D の霊園です。最初に公開した霊園「想いじるし」では、現実の時刻と天気がそのまま霊園の空に流れます。",
@@ -283,9 +283,27 @@
         ["空は現実とつながっている", "いまの時刻と天気が、そのまま霊園の空に流れます。夜には提灯をともして歩けます。"],
         ["自分のお墓を建てる", "空いている区画を選んで購入し、ご自分のお墓を建てることもできます。"],
         ["安心して使える工夫", "ログインは購入と通報のときだけ（Google・LINE・Apple）。通報が集まった内容は自動で隠れます。"],
-        ["ペットの霊園も公開中", "2つ目の霊園「肉球の宇宙（そら）」では、いぬ・ねこ・なかまたちのお墓にお参りできます。Android・iPhone のアプリもあります。"]
+        ["ペットの霊園も公開中", "2つ目の霊園「肉球の宇宙（そら）」では、いぬ・ねこ・なかまたちのお墓にお参りできます。"]
       ],
       "video": "https://www.youtube.com/watch?v=L6HJzyuHUJc"
+    },
+    {
+      "slug": "nikukyu",
+      "name": "肉球の宇宙（そら）",
+      "tagline": "いぬ・ねこ・なかまたちに会いに行ける、3D のペット霊園",
+      "url": "https://nikukyunosora.memoris-reien.com/",
+      "image": "assets/web/nikukyu/sakura.jpg",
+      "icon": "assets/apps/nikukyu/icon.webp",
+      "stack": ["Three.js", "Cloudflare Workers"],
+      "summary": "木々や花、小川と橋のある園内を 3D で歩いて、いつでもペットのお墓にお参りできる霊園です。パソコンやスマホのブラウザで開けて、Android・iPhone のアプリもあります。メモリス霊園の2つ目の霊園です。",
+      "features": [
+        ["3つの区画", "いぬ・ねこ・なかまたち（いぬ・ねこ以外の動物）の区画を、自由に歩けます。"],
+        ["お参りする", "お花やお水・ごはん、おやつ、おもちゃを供えて、手を合わせられます。ログインはいりません。"],
+        ["お手紙を置く", "お墓の前の封筒から、お手紙を読んだり、自分のお手紙を置いたりできます。心に残ったお手紙にはハートを送れます。"],
+        ["四季と空", "春の桜、夏の緑、秋の紅葉、冬の雪。夜は灯りと光る蝶が園内を照らします。"],
+        ["アプリでも歩ける", "Android・iPhone の無料アプリでは、お気に入りのお墓の命日をお知らせで受け取れます。"]
+      ],
+      "video": "https://youtu.be/720uN08WIgA"
     },
     {
       "slug": "emakake",
