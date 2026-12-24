@@ -6,7 +6,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
-    "ALLOWED_ORIGIN": "https://tiritara-dev.github.io",
+    "ALLOWED_ORIGINS": "https://tiritara-dev.github.io,https://www.qrkintai.jp",
     "MAIL_TO": "tiritara.dev@gmail.com",
     "MAIL_FROM": "contact@memoris-reien.com"
   },
