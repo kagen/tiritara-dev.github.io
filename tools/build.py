@@ -685,7 +685,7 @@ def build_contact():
                                    f'<a href="{PRIVACY_IOS}" target="_blank" rel="noopener">iOS</a>'),
     ]
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
-    news_subject = "%E3%81%8F%E3%82%8B%E3%81%8F%E3%82%8B%E5%9C%B0%E7%90%83%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9"  # くるくる地球ニュース
+    news_subject = "%E3%81%8F%E3%82%8B%E3%81%8F%E3%82%8B%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9"  # くるくるニュース
     body = f"""<div class="wrap">
   <a class="back" href="{prefix}index.html">← トップ</a>
   <section class="detail-hero">
@@ -720,7 +720,7 @@ def build_contact():
 <section class="section" id="globenews" style="padding-top:0">
   <div class="wrap detail-body">
     <article class="prose">
-      <h3>くるくる地球ニュース（Twirl the Earth News）</h3>
+      <h3>くるくるニュース（Twirl the Earth News）</h3>
       <p>世界のニュースを地球儀の上で読むニュース アグリゲーター（情報集約）アプリです。見出しと要約は、複数の報道をもとに AI が作成し、各ニュースに出典（元記事）へのリンクを付けています。</p>
       <ul>
         <li>発行・運営：tiritara.dev</li>
