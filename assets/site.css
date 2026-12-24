@@ -955,6 +955,13 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
 .info a { color: var(--accent); text-decoration: none; }
 .info a:hover { text-decoration: underline; }
 
+.highlights { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.highlights li { padding: 6px 14px; border-radius: 999px; background: linear-gradient(135deg, #d9480f, #c2410c); color: #fff; font-weight: 700; font-size: 14px; }
+.web-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+.web-shots figure { margin: 0; }
+.web-shots figure:first-child { grid-column: 1 / -1; }
+.web-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.web-shots figcaption { margin-top: 12px; font-weight: 600; font-size: 15px; }
 .web-showcase { max-width: 880px; margin: 0 auto; pointer-events: none; }
 
 .h-sub {
