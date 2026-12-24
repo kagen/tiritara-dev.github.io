@@ -47,6 +47,8 @@
     cards.forEach(function (c) { h = Math.max(h, c.offsetHeight); });
     cards.forEach(function (c) { c.style.height = h + 'px'; });
     stack.style.height = h + 'px';
+    // 左右の矢印をカードの高さの真ん中に置くために使う
+    stack.parentNode.style.setProperty('--stack-h', h + 'px');
   }
 
   function go(to, dir) {

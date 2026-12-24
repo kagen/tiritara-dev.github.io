@@ -259,9 +259,9 @@ def news_ui(prefix):
     if len(items) > 1:
         dots = "".join(f'<button type="button" class="news-dot" aria-label="{i + 1}件目"></button>' for i in range(len(items)))
         nav = f"""<div class="news-nav">
-      <button type="button" class="news-prev" aria-label="前のお知らせ">←</button>
+      <button type="button" class="news-prev" aria-label="前のお知らせ"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="news-dots">{dots}</div>
-      <button type="button" class="news-next" aria-label="次のお知らせ">→</button>
+      <button type="button" class="news-next" aria-label="次のお知らせ"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>"""
     # ヘッダーの下に出す、お知らせの見出しだけの小さなカード。複数あれば順に切り替わる（終了したものは出さない）
     ticker = ""
@@ -296,8 +296,10 @@ def news_ui(prefix):
       <p id="news-pop-title"><span class="eyebrow">News</span>お知らせ</p>
       <button type="button" class="news-close" data-news-close aria-label="閉じる">×</button>
     </div>
+    <div class="news-stage">
     <div class="news-stack">{cards}</div>
     {nav}
+    </div>
   </div>
 </div>
 <script src="{prefix}assets/news.js?v={asset_version('assets/news.js')}" defer></script>"""
