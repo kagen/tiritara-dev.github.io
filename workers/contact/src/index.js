@@ -1,5 +1,5 @@
 // お問い合わせフォームの受付。控えを D1 に残してから、運営者にメールで知らせる
-// 製品ごとの任意項目。配列は選択肢、数値は自由入力の最大文字数
+// 製品ごとの任意項目と選択肢
 const PRODUCTS = {
   pitalog: {
     name: "ピタログ（PITALOG）",
@@ -10,14 +10,15 @@ const PRODUCTS = {
     options: {
       people: ["1〜10人", "11〜30人", "31〜50人", "51〜100人", "101人以上"],
       timing: ["すぐに", "3か月以内", "6か月以内", "1年以内", "未定"],
-      phone: 30,
     },
   },
 };
-const OPTION_LABELS = { pcs: "PCの台数", people: "利用人数", timing: "希望導入時期", phone: "電話番号" };
+const OPTION_LABELS = { pcs: "PCの台数", people: "利用人数", timing: "希望導入時期" };
 const LIMITS = { company: 100, name: 60, email: 200, message: 2000 };
 
 const oneLine = (v) => String(v ?? "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim();
+// 全角で入力された英数字や、いろいろな横棒を半角にそろえる
+const halfWidth = (v) => oneLine(v).normalize("NFKC").replace(/[ー−‐‑–—―]/g, "-");
 const multiLine = (v) =>
   String(v ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim();
 
@@ -27,7 +28,7 @@ export function validate(input) {
     product: oneLine(src.product),
     company: oneLine(src.company),
     name: oneLine(src.name),
-    email: oneLine(src.email),
+    email: halfWidth(src.email),
     message: multiLine(src.message),
   };
   for (const k of Object.keys(OPTION_LABELS)) d[k] = oneLine(src[k]);
@@ -39,7 +40,7 @@ export function validate(input) {
   if (d.email && !/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]+$/.test(d.email) && !bad.includes("email")) bad.push("email");
   for (const k of Object.keys(OPTION_LABELS)) {
     const rule = product?.options[k];
-    if (d[k] && !(Array.isArray(rule) ? rule.includes(d[k]) : d[k].length <= (rule ?? 0))) bad.push(k);
+    if (d[k] && !rule?.includes(d[k])) bad.push(k);
   }
   return { data: d, bad };
 }
@@ -115,9 +116,9 @@ export default {
 
       const row = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...data };
       await env.DB.prepare(
-        "INSERT INTO inquiries (id, created_at, product, company, name, email, message, pcs, people, timing, phone) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        "INSERT INTO inquiries (id, created_at, product, company, name, email, message, pcs, people, timing) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
       )
-        .bind(row.id, row.created_at, row.product, row.company, row.name, row.email, row.message, row.pcs, row.people, row.timing, row.phone)
+        .bind(row.id, row.created_at, row.product, row.company, row.name, row.email, row.message, row.pcs, row.people, row.timing)
         .run();
       // 控えは残っているので、メールの失敗はお客様に見せない（毎日の処理で再送する）
       ctx.waitUntil(notify(row, env).catch((err) => console.error("notify failed", row.id, err.code || err.message)));

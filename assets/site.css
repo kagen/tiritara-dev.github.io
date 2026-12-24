@@ -1019,6 +1019,13 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
 .contact-form em { margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #c2410c; color: #fff; font-size: 11px; font-style: normal; }
 .contact-form :is(input, select, textarea) { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid var(--faint); border-radius: 12px; background: var(--surface-solid); color: var(--text); font: inherit; font-weight: 400; font-size: 16px; }
 .contact-form select { height: 52px; }
+.contact-form input[aria-invalid="true"] { border-color: #ff8a80; box-shadow: 0 0 0 1px #ff8a80; }
+.contact-form .field-error { display: block; margin-top: 6px; color: #ff9d94; font-size: 13px; line-height: 1.6; }
+.contact-form .field-error:empty { display: none; }
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .contact-form input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+    :root:not([data-theme="dark"]) .contact-form .field-error { color: #b3261e; }
+}
 .contact-form textarea { min-height: 130px; resize: vertical; }
 .contact-form button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .contact-form button:disabled { opacity: 0.6; cursor: wait; }

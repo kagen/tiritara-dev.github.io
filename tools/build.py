@@ -604,7 +604,7 @@ def contact_form(site):
       <form class="contact-form" data-contact-form data-product="{e(site['slug'])}" data-sitekey="{TURNSTILE_SITEKEY}" action="{CONTACT_API}" method="post">
         <label>会社名{must}<input name="company" required maxlength="100" autocomplete="organization"></label>
         <label>お名前{must}<input name="name" required maxlength="60" autocomplete="name"></label>
-        <label>メールアドレス{must}<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label>メールアドレス{must}<input name="email" type="email" required maxlength="200" autocomplete="email" aria-describedby="email-error"><span class="field-error" id="email-error" role="status"></span></label>
         <label>PCの台数<select name="pcs"><option value="">選択してください</option>{pcs}</select></label>
         <label class="wide">ご相談内容<textarea name="message" maxlength="2000"></textarea></label>
         <div class="form-check wide"></div>

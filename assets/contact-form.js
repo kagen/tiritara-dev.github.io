@@ -13,6 +13,30 @@
   let widget = null;
   let loading = false;
 
+  // メールアドレスは、入力が止まったとき・欄を離れたときに確かめる
+  const email = form.elements.email;
+  const hint = form.querySelector('.field-error');
+  const half = (v) => v.normalize('NFKC').replace(/[ー−‐‑–—―]/g, '-').trim();
+  const checkEmail = () => {
+    const v = half(email.value);
+    const bad = v && !/^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]+$/.test(v);
+    const text = bad ? (v.includes('@') ? 'メールアドレスの形が正しくないようです。例：name@example.co.jp' : 'メールアドレスに「@」が入っていません。') : '';
+    email.setCustomValidity(text);
+    hint.textContent = text;
+    email.setAttribute('aria-invalid', String(Boolean(text)));
+  };
+  let timer = 0;
+  email.addEventListener('input', () => {
+    clearTimeout(timer);
+    if (hint.textContent) checkEmail();
+    else { email.setCustomValidity(''); timer = setTimeout(checkEmail, 800); }
+  });
+  email.addEventListener('blur', () => {
+    clearTimeout(timer);
+    if (email.value !== half(email.value)) email.value = half(email.value);
+    checkEmail();
+  });
+
   const say = (text) => { status.textContent = text; };
 
   // フォームが近づくまで、確認用のスクリプトは読み込まない
@@ -40,6 +64,7 @@
     const token = widget !== null ? window.turnstile.getResponse(widget) : '';
     if (!token) { load(); say('送信前の確認が終わっていません。少し待ってから、もう一度押してください。'); return; }
     const data = Object.fromEntries(new FormData(form));
+    data.email = half(data.email);
     delete data['cf-turnstile-response'];
     button.disabled = true;
     say('送信しています…');
