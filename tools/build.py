@@ -624,7 +624,7 @@ def build_web(site, projects):
   <div class="wrap">
     <h2 class="h-sub">実際の画面</h2>
     <div class="web-shots">{shots}</div>
-    <p class="store-note">画面の会社名と社員は、架空のものです。</p>
+    <p class="store-note">{e(site.get("shots_note", "画面の会社名と社員は、架空のものです。"))}</p>
   </div>
 </section>
 """
