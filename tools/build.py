@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://tiritara-dev.github.io/"
 CONTACT = "tiritara.dev@gmail.com"
+CONTACT_API = "https://tiritara-contact.thetruthofyi.workers.dev/inquiry"
+TURNSTILE_SITEKEY = "0x4AAAAAAG_Zg2VDtwnVv6k0"
 PLAY_DEV = "https://play.google.com/store/apps/dev?id=5924475083153244319"
 IOS_DEV = "https://apps.apple.com/jp/developer/id6800308304"
 PRIVACY_ANDROID = "https://kagen.github.io/tiritara-privacy/"
@@ -590,6 +592,33 @@ def build_app(app, projects, store):
     out.write_text(html, encoding="utf-8")
 
 
+def contact_form(site):
+    """お問い合わせフォーム（projects.json の "form": true で表示）。受付は workers/contact。"""
+    pcs = "".join(f"<option>{o}</option>" for o in ("1〜10台", "11〜30台", "31〜50台", "51〜100台", "101台以上"))
+    must = "<em>必須</em>"
+    return f"""<section class="section" id="inquiry" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2 class="h-sub">導入のご相談・お問い合わせ</h2>
+      <p>「うちの会社でも使える？」という段階でも、お気軽にどうぞ。メールでお返事します。</p>
+      <form class="contact-form" data-contact-form data-product="{e(site['slug'])}" data-sitekey="{TURNSTILE_SITEKEY}" action="{CONTACT_API}" method="post">
+        <label>会社名{must}<input name="company" required maxlength="100" autocomplete="organization"></label>
+        <label>お名前{must}<input name="name" required maxlength="60" autocomplete="name"></label>
+        <label>メールアドレス{must}<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label>PCの台数<select name="pcs"><option value="">選択してください</option>{pcs}</select></label>
+        <label class="wide">ご相談内容<textarea name="message" maxlength="2000"></textarea></label>
+        <div class="form-check wide"></div>
+        <p class="form-status wide" role="status"></p>
+        <div class="wide"><button class="web-cta" type="submit">この内容で送信する</button></div>
+      </form>
+      <div class="form-done" tabindex="-1" hidden><b>お問い合わせを受け付けました</b>ありがとうございます。ご入力のメールアドレスにお返事します。</div>
+      <p class="form-privacy">ご入力の内容は、お問い合わせへの対応だけに使い、受付の控えは1年後に自動で削除します。送信と保存には Cloudflare、メールの受信には Gmail を使っています。<br>メールでのご連絡も受け付けています：<a href="mailto:{CONTACT}?subject={e(site['name'])}%20について">{CONTACT}</a></p>
+    </div>
+  </div>
+</section>
+"""
+
+
 def build_web(site, projects):
     slug = site["slug"]
     prefix = "../../"
@@ -598,6 +627,11 @@ def build_web(site, projects):
         video_btn = f'<a class="web-cta ghost" href="{e(site["video"])}" target="_blank" rel="noopener">▶ プロモーション動画 ↗</a>'
     if site.get("url"):
         cta = f'<div class="store-buttons"><a class="web-cta" href="{e(site["url"])}" target="_blank" rel="noopener">{ICON_GLOBE.replace("<svg", "<svg width=20 height=20")} サイトを開く ↗</a>{video_btn}</div>'
+    elif site.get("form"):
+        cta = (
+            '<div class="store-buttons"><a class="web-cta" href="#inquiry">導入について問い合わせる</a></div>'
+            f'<p class="store-note">{e(site.get("note", ""))}</p>'
+        )
     else:
         cta = (
             f'<div class="store-buttons"><a class="web-cta" href="mailto:{CONTACT}?subject={e(site["name"])}%20について">導入について問い合わせる</a></div>'
@@ -668,6 +702,7 @@ def build_web(site, projects):
   </div>
 </section>
 
+{contact_form(site) if site.get("form") else ""}
 <section class="section">
   <div class="wrap">
     <h2 class="h-sub">ほかの Web サービス</h2>
@@ -683,6 +718,7 @@ def build_web(site, projects):
         body=body,
         canonical=f"web/{slug}/",
         og_image=site.get("image") or "tiritara_logo_t.png",
+        extra_head=f'<script src="{prefix}assets/contact-form.js?v={asset_version("assets/contact-form.js")}" defer></script>' if site.get("form") else "",
     )
     out = ROOT / "web" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

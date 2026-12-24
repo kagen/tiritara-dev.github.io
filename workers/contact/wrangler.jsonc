@@ -1,0 +1,21 @@
+{
+  // お問い合わせフォームの受付（Cloudflare Workers）。TURNSTILE_SECRET は wrangler secret で登録する
+  "name": "tiritara-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ALLOWED_ORIGIN": "https://tiritara-dev.github.io",
+    "MAIL_TO": "tiritara.dev@gmail.com",
+    "MAIL_FROM": "contact@memoris-reien.com"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tiritara-contact", "database_id": "366fc6ac-6798-4d19-b714-a683bc8b9400" }
+  ],
+  "send_email": [{ "name": "EMAIL", "destination_address": "tiritara.dev@gmail.com" }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }],
+  // 毎日 4:00（日本時間）に、送れなかった通知の再送と、1年を過ぎた控えの削除をする
+  "triggers": { "crons": ["0 19 * * *"] },
+  "observability": { "enabled": true }
+}

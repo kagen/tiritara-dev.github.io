@@ -352,6 +352,7 @@
     },
     {
       "slug": "pitalog",
+      "form": true,
       "name": "ピタログ（PITALOG）",
       "tagline": "中小企業に最適。会社のPC台帳・ログ管理を、買い切り20万円で",
       "kind": "業務システム（Windows）",
