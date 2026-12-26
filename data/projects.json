@@ -7,7 +7,9 @@
       "genre": "life",
       "category": "ニュース",
       "play": "com.tiritara.globenews",
-      "ios": "6840565824"
+      "ios": "6840565824",
+      "video": "https://youtu.be/O9suz-Dg_8w",
+      "video_vertical": true
     },
     {
       "slug": "pierrotface",
@@ -16,7 +18,9 @@
       "genre": "life",
       "category": "写真・ビデオ",
       "play": "com.tiritara.pierrotface",
-      "ios": "6840380215"
+      "ios": "6840380215",
+      "video": "https://youtu.be/vkq7tPooesk",
+      "video_vertical": true
     },
     {
       "slug": "beautifuldays",
@@ -25,7 +29,8 @@
       "genre": "life",
       "category": "写真・日記",
       "play": "com.tiritara.beautifuldays",
-      "ios": "6824185097"
+      "ios": "6824185097",
+      "video": "https://youtu.be/wqNS3NP12Ak"
     },
     {
       "slug": "nekogaippai",
@@ -34,7 +39,8 @@
       "genre": "life",
       "category": "エンタメ",
       "play": "com.tiritara.nekogaippai",
-      "ios": "6834853883"
+      "ios": "6834853883",
+      "video": "https://youtu.be/LHITQr2LgAo"
     },
     {
       "slug": "redsheet",
@@ -43,7 +49,9 @@
       "genre": "life",
       "category": "教育",
       "play": "com.tiritara.redsheet",
-      "ios": "6820861336"
+      "ios": "6820861336",
+      "video": "https://youtu.be/cdQrvNNZyvk",
+      "video_vertical": true
     },
     {
       "slug": "dazen",
@@ -52,7 +60,8 @@
       "genre": "life",
       "category": "健康・瞑想",
       "play": "com.tiritara.dazen",
-      "ios": "6814318914"
+      "ios": "6814318914",
+      "video": "https://youtu.be/M9-diGwYk7M"
     },
     {
       "slug": "train-alarm",
@@ -61,7 +70,8 @@
       "genre": "life",
       "category": "旅行・交通",
       "play": "com.tiritara.traindetector",
-      "ios": "6818022245"
+      "ios": "6818022245",
+      "video": "https://youtu.be/tdHkMnIw-3A"
     },
     {
       "slug": "kattalyst",
@@ -70,7 +80,8 @@
       "genre": "life",
       "category": "ショッピング",
       "play": "com.tiritara.kattalyst",
-      "ios": "6815892891"
+      "ios": "6815892891",
+      "video": "https://youtu.be/kPgdlg64Rkw"
     },
     {
       "slug": "rosanauts",
@@ -79,7 +90,9 @@
       "genre": "life",
       "category": "ライフスタイル",
       "play": "com.tiritara.rosanauts",
-      "ios": "6807705043"
+      "ios": "6807705043",
+      "video": "https://youtu.be/pgtV6l4ECaU",
+      "video_vertical": true
     },
     {
       "slug": "rokuyou-calendar",
@@ -88,7 +101,8 @@
       "genre": "life",
       "category": "ライフスタイル",
       "play": "com.koyomi.rokuyoucalendar",
-      "ios": "6800308302"
+      "ios": "6800308302",
+      "video": "https://youtu.be/ypPb-PhWwyY"
     },
     {
       "slug": "soundbtn",
@@ -97,7 +111,9 @@
       "genre": "life",
       "category": "エンタメ",
       "play": "com.tiritara.soundbtn",
-      "ios": "6807745902"
+      "ios": "6807745902",
+      "video": "https://youtu.be/Zk9NE-R8yvc",
+      "video_vertical": true
     },
     {
       "slug": "bear-alert",
@@ -115,7 +131,9 @@
       "genre": "life",
       "category": "エンタメ",
       "play": "com.tiritara.lenticular",
-      "ios": "6816585891"
+      "ios": "6816585891",
+      "video": "https://youtu.be/lzcPM2-5-NY",
+      "video_vertical": true
     },
     {
       "slug": "liferec",
@@ -123,7 +141,8 @@
       "tagline": "ホーム画面からワンタップで、毎日の出来事を記録",
       "genre": "life",
       "category": "仕事効率化",
-      "play": "com.tiritara.liferec"
+      "play": "com.tiritara.liferec",
+      "video": "https://youtu.be/hFgGrybkdnc"
     },
     {
       "slug": "minnanoichiji",
@@ -132,7 +151,9 @@
       "genre": "life",
       "category": "ソーシャル",
       "play": "com.tiritara.minnanoichiji",
-      "ios": "6847660495"
+      "ios": "6847660495",
+      "video": "https://youtu.be/G3bTreHv1Rw",
+      "video_vertical": true
     },
     {
       "slug": "nikukyu",
@@ -141,7 +162,8 @@
       "genre": "life",
       "category": "ライフスタイル",
       "play": "com.tiritara.nikukyu",
-      "ios": "6849102348"
+      "ios": "6849102348",
+      "video": "https://youtu.be/720uN08WIgA"
     },
     {
       "slug": "tenkeirin",
@@ -149,7 +171,9 @@
       "tagline": "画面の中で経が回り続ける、デジタル時代の転経輪",
       "genre": "life",
       "category": "ライフスタイル",
-      "play": "com.tiritara.tenkeirin"
+      "play": "com.tiritara.tenkeirin",
+      "video": "https://youtu.be/6_rW77HBm9c",
+      "video_vertical": true
     },
     {
       "slug": "shinen",
@@ -158,7 +182,9 @@
       "genre": "game",
       "category": "ホラー",
       "play": "com.tiritara.shinen",
-      "ios": "6849848279"
+      "ios": "6849848279",
+      "video": "https://youtu.be/vuaTy61chDo",
+      "video_vertical": true
     },
     {
       "slug": "kotodama-quest",
@@ -167,7 +193,8 @@
       "genre": "game",
       "category": "RPG",
       "play": "com.tiritara.kotodamaquest",
-      "ios": "6837722757"
+      "ios": "6837722757",
+      "video": "https://youtu.be/0c_t4c8DGJ4"
     },
     {
       "slug": "mahjong",
@@ -176,7 +203,9 @@
       "genre": "game",
       "category": "麻雀",
       "play": "com.tiritara.mahjong",
-      "ios": "6834650728"
+      "ios": "6834650728",
+      "video": "https://youtu.be/m9tBxF9Eb_4",
+      "video_vertical": true
     },
     {
       "slug": "iro-no-takumi",
@@ -185,7 +214,9 @@
       "genre": "game",
       "category": "パズル",
       "play": "com.tiritara.huesqueeze",
-      "ios": "6833388446"
+      "ios": "6833388446",
+      "video": "https://youtu.be/M5N-fme0NIg",
+      "video_vertical": true
     },
     {
       "slug": "gacchan-train",
@@ -194,7 +225,8 @@
       "genre": "game",
       "category": "パズル",
       "play": "com.tiritara.hitchpop",
-      "ios": "6831284120"
+      "ios": "6831284120",
+      "video": "https://youtu.be/pjpQUrGIUZU"
     },
     {
       "slug": "lazerfloor",
@@ -203,7 +235,9 @@
       "genre": "game",
       "category": "アーケード",
       "play": "com.tiritara.lazerfloor",
-      "ios": "6813108700"
+      "ios": "6813108700",
+      "video": "https://youtu.be/WBDogVbbY1M",
+      "video_vertical": true
     },
     {
       "slug": "square-drawing",
@@ -211,7 +245,9 @@
       "tagline": "指でぴったりの正方形を描く、30秒パズル",
       "genre": "game",
       "category": "カジュアル",
-      "play": "com.tiritara.squaredrawinggame"
+      "play": "com.tiritara.squaredrawinggame",
+      "video": "https://youtu.be/Kp6luekEcjU",
+      "video_vertical": true
     },
     {
       "slug": "flightchess",
@@ -220,7 +256,8 @@
       "genre": "game",
       "category": "ボードゲーム",
       "play": "com.tiritara.flightchess",
-      "ios": "6825797152"
+      "ios": "6825797152",
+      "video": "https://youtu.be/PXuq6FhIPMg"
     },
     {
       "slug": "runfast",
@@ -229,7 +266,8 @@
       "genre": "game",
       "category": "カードゲーム",
       "play": "com.tiritara.runfast",
-      "ios": "6840286629"
+      "ios": "6840286629",
+      "video": "https://youtu.be/gR7q-O2L4ZU"
     },
     {
       "slug": "24-points",
@@ -238,7 +276,8 @@
       "genre": "game",
       "category": "パズル",
       "play": "com.tiritara.a24p",
-      "ios": "6822012450"
+      "ios": "6822012450",
+      "video": "https://youtu.be/Zdh7oeuWoVk"
     },
     {
       "slug": "chinese-chess",
@@ -247,7 +286,9 @@
       "genre": "game",
       "category": "ボードゲーム",
       "play": "com.tiritara.chinesechess",
-      "ios": "6822314538"
+      "ios": "6822314538",
+      "video": "https://youtu.be/QH0uGfepYm4",
+      "video_vertical": true
     },
     {
       "slug": "handfate",
@@ -256,7 +297,9 @@
       "genre": "life",
       "category": "ライフスタイル",
       "play": "com.tiritara.handfate",
-      "ios": "6845396746"
+      "ios": "6845396746",
+      "video": "https://youtu.be/l1ga2kcCXn4",
+      "video_vertical": true
     },
     {
       "slug": "marketore",
@@ -265,7 +308,8 @@
       "genre": "game",
       "category": "シミュレーション",
       "play": "com.tiritara.marketore",
-      "ios": "6843843554"
+      "ios": "6843843554",
+      "video": "https://youtu.be/JTQ2Bu6VmWM"
     }
   ],
   "web": [
