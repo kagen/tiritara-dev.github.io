@@ -149,6 +149,8 @@ def platforms_html(app):
         out.append(f'<span class="platform">{ICON_ANDROID}Android</span>')
     if app.get("ios"):
         out.append(f'<span class="platform">{ICON_APPLE}iOS</span>')
+    if app.get("video"):
+        out.append('<span class="platform">▶ 動画</span>')
     return '<div class="platforms">' + "".join(out) + "</div>"
 
 
@@ -490,6 +492,49 @@ def store_buttons(app, s):
     return '<div class="store-buttons">' + "".join(btns) + "</div>" + note
 
 
+def video_id(url):
+    m = re.search(r"(?:youtu\.be/|v=|shorts/)([\w-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
+def video_player(item, prefix):
+    """紹介動画（video: YouTube の URL、縦長なら video_vertical: true）。
+
+    最初は自前の画像（assets/video/<slug>.webp）だけを出し、押されたら assets/video.js が
+    YouTube のプレーヤーに差し替える。JS が動かないときは、そのまま YouTube へのリンクになる。
+    """
+    vid = video_id(item.get("video"))
+    if not vid:
+        return ""
+    vertical = item.get("video_vertical")
+    w, h = (600, 1067) if vertical else (1120, 630)
+    return (
+        f'<div class="video{" is-vertical" if vertical else ""}">'
+        f'<a class="video-open" href="{e(item["video"])}" target="_blank" rel="noopener" data-video="{vid}" data-title="{e(item["name"])} の紹介動画" aria-label="{e(item["name"])} の紹介動画を再生">'
+        f'<img src="{prefix}assets/video/{item["slug"]}.webp" alt="" width="{w}" height="{h}">'
+        '<span class="video-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'
+        '<span class="video-label" aria-hidden="true">紹介動画</span></a></div>'
+    )
+
+
+def video_section(item, prefix):
+    player = video_player(item, prefix)
+    if not player:
+        return ""
+    return f"""<section class="section video-section" id="video" aria-label="紹介動画">
+  <div class="wrap">
+    {player}
+  </div>
+</section>
+"""
+
+
+def video_script(item, prefix):
+    if not video_id(item.get("video")):
+        return ""
+    return f'<script src="{prefix}assets/video.js?v={asset_version("assets/video.js")}" defer></script>'
+
+
 def build_app(app, projects, store):
     slug = app["slug"]
     s = store[slug]
@@ -519,6 +564,12 @@ def build_app(app, projects, store):
         f'<img src="{prefix}{p}" alt="{e(app["name"])} のスクリーンショット {i + 1}" loading="lazy">'
         for i, p in enumerate(s["screenshots"])
     )
+    # 縦長の動画はスクリーンショットの列の先頭に、横長の動画はその上に大きく置く
+    wide_video = ""
+    if app.get("video_vertical"):
+        shots = video_player(app, prefix) + "\n" + shots
+    else:
+        wide_video = video_section(app, prefix)
     others = [a for a in projects["apps"] if a["slug"] != slug and a["genre"] == app["genre"]]
     others = (others + [a for a in projects["apps"] if a["slug"] != slug and a not in others])[:3]
     other_cards = "\n".join(app_card(a, store, prefix) for a in others)
@@ -553,7 +604,7 @@ def build_app(app, projects, store):
   {''.join(news_card(n, store, prefix, app_link=False) for n in news_items(projects, slug))}
 </div>
 
-<section class="section" aria-label="スクリーンショット">
+{wide_video}<section class="section" aria-label="スクリーンショット">
   <div class="wrap">
     <div class="shots">
 {shots}
@@ -585,7 +636,7 @@ def build_app(app, projects, store):
         body=body,
         canonical=f"apps/{slug}/",
         og_image=s["icon"],
-        extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>',
+        extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + video_script(app, prefix),
     )
     out = ROOT / "apps" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -624,7 +675,7 @@ def build_web(site, projects):
     prefix = "../../"
     video_btn = ""
     if site.get("video"):
-        video_btn = f'<a class="web-cta ghost" href="{e(site["video"])}" target="_blank" rel="noopener">▶ プロモーション動画 ↗</a>'
+        video_btn = f'<a class="web-cta ghost" href="#video">▶ 紹介動画を見る</a>'
     if site.get("url"):
         cta = f'<div class="store-buttons"><a class="web-cta" href="{e(site["url"])}" target="_blank" rel="noopener">{ICON_GLOBE.replace("<svg", "<svg width=20 height=20")} サイトを開く ↗</a>{video_btn}</div>'
     elif site.get("form"):
@@ -684,7 +735,7 @@ def build_web(site, projects):
   </section>
 </div>
 
-<section class="section">
+{video_section(site, prefix)}<section class="section">
   <div class="wrap">
     <div class="web-card web-showcase"><div class="web-visual">{web_visual(site, prefix)}</div></div>
   </div>
@@ -718,7 +769,7 @@ def build_web(site, projects):
         body=body,
         canonical=f"web/{slug}/",
         og_image=site.get("image") or "tiritara_logo_t.png",
-        extra_head=f'<script src="{prefix}assets/contact-form.js?v={asset_version("assets/contact-form.js")}" defer></script>' if site.get("form") else "",
+        extra_head=(f'<script src="{prefix}assets/contact-form.js?v={asset_version("assets/contact-form.js")}" defer></script>' if site.get("form") else "") + video_script(site, prefix),
     )
     out = ROOT / "web" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
