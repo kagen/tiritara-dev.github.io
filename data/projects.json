@@ -356,6 +356,7 @@
       "tagline": "ことしの抱負を、オンラインの絵馬に",
       "url": "https://emakake.web.app/",
       "image": "assets/web/emakake/ogp.png",
+      "video": "https://youtu.be/J-4FZURdZXk",
       "stack": ["Firebase Hosting", "Firestore", "Cloud Functions", "App Check"],
       "summary": "ことしの抱負や目標を絵馬に書いて掛け、みんなで「応援してます」を届け合うWebサービスです。登録不要・無料で使えます。",
       "shots": [
