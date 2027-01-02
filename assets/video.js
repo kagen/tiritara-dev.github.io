@@ -4,7 +4,7 @@ document.addEventListener("click", function (ev) {
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
     ev.preventDefault();
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.video + "?autoplay=1&playsinline=1&rel=0&hl=ja";
+    f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.video + "?autoplay=1&playsinline=1&rel=0&hl=" + document.documentElement.lang;
     f.title = a.dataset.title;
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;

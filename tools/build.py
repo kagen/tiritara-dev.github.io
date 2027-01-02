@@ -2,6 +2,7 @@
 """data/projects.json と data/store.json から静的ページを生成する。
 
 生成先: index.html, apps/<slug>/index.html, web/<slug>/index.html
+ほかの言語: data/i18n/<言語>.json があれば、同じページを <言語>/ の下にも作る（訳がない文は日本語のまま出し、警告する）
 使い方: python3 tools/build.py
 ストアの掲載内容を更新したいときは先に tools/fetch_store_data.py を実行する。
 """
@@ -10,7 +11,8 @@ import json
 import re
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
-from html import escape
+from html import escape, unescape
+from urllib.parse import quote, unquote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,6 +30,9 @@ X_HANDLE = "@tiritara_dev"
 ICON_X = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg>'
 NEWS = []   # data/news.json（main で読み込む）
 STORE = {}  # data/store.json（main で読み込む）
+LANG = "ja"   # いま作っているページの言語（main で切り替える）
+I18N = {}     # data/i18n/*.json（言語ごと。main で読み込む）
+MISSING = {}  # 訳が見つからなかった文（言語ごと）
 WEB = {}    # data/projects.json の web（slug ごと。main で読み込む）
 ICON_BELL = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'
 GA_ID = "G-RM99KGWLQQ"  # Google アナリティクス（tiritara.dev プロパティ）
@@ -79,12 +84,104 @@ def e(s):
     return escape(str(s), quote=True)
 
 
+JA_CHARS = re.compile("[ぁ-んァ-ヶ一-龠々]")
+
+
+def tr(text):
+    """日本語の文を、いまの言語に訳す。完全一致 → patterns の順に探し、なければそのまま返す。"""
+    t = re.sub(r"\s+", " ", text).strip()
+    if not JA_CHARS.search(t):
+        return text
+    for section in I18N[LANG]["text"].values():
+        if t in section:
+            return section[t]
+    for pattern, out in I18N[LANG]["patterns"]:
+        m = re.match(pattern, t)
+        if m:
+            return re.sub(r"\{(\d)\}", lambda g: tr(m.group(int(g.group(1)))), out)
+    MISSING.setdefault(LANG, {}).setdefault(t, None)
+    return text
+
+
+def tr_json(v):
+    if isinstance(v, dict):
+        return {k: tr_json(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [tr_json(x) for x in v]
+    return tr(v) if isinstance(v, str) else v
+
+
+def localize_tag(tag):
+    """タグの中の、文章の属性を訳し、1つ深い階層に置く分だけ画像などのパスを直す。"""
+    def text_attr(m):
+        return f'{m.group(1)}="{e(tr(unescape(m.group(2))))}"'
+
+    def link_attr(m):
+        name, url = m.group(1), m.group(2)
+        if re.match(r"(\.\./)*(assets/|tiritara_logo)", url):
+            url = "../" + url
+        url = url.replace("https://apps.apple.com/jp/", "https://apps.apple.com/")
+        url = re.sub(r"(mailto:[^?]+\?subject=)(.+)", lambda s: s.group(1) + quote(tr(re.sub(r" について$", "", unquote(s.group(2))))), url)
+        return f'{name}="{url}"'
+
+    tag = re.sub(r'\b(alt|aria-label|content|data-title|title)="([^"]*)"', text_attr, tag)
+    return tag if " hreflang=" in tag else re.sub(r'\b(href|src|srcset)="([^"]*)"', link_attr, tag)
+
+
+def localize(html):
+    """できあがった日本語のページを、いまの言語のページにする。translate="no" の要素の文は訳さない。"""
+    html = re.sub(r"<!--ja-only-->.*?<!--/ja-only-->", "", html, flags=re.S)
+    out, last = [], ""
+    for part in re.split(r"(<[^>]+>)", html):
+        if part.startswith("<"):
+            out.append(localize_tag(part))
+            last = part
+        elif last.startswith("<script"):
+            out.append(json.dumps(tr_json(json.loads(part)), ensure_ascii=False) if "ld+json" in last else part)
+        elif 'translate="no"' in last or not JA_CHARS.search(part):
+            out.append(part)
+        else:
+            head, tail = re.match(r"\s*", part).group(), re.search(r"\s*$", part).group()
+            out.append(head + escape(tr(unescape(part)), quote=False) + tail)
+    return "".join(out)
+
+
+def write_page(path, html):
+    """path はサイトの先頭からの場所（例: apps/dazen/index.html）。"""
+    if LANG != "ja":
+        path, html = f"{LANG}/{path}", localize(html)
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
+def lang_url(lang, canonical):
+    return SITE + ("" if lang == "ja" else lang + "/") + canonical
+
+
+def lang_links(canonical, prefix):
+    """ヘッダーの言語の切り替えと、検索エンジンに言語違いのページを伝えるタグ。"""
+    langs = ["ja", *I18N]
+    if len(langs) == 1:
+        return "", ""
+    root = prefix if LANG == "ja" else prefix + "../"
+    label = lambda l: ("日本語", "日本語") if l == "ja" else (I18N[l]["label"], I18N[l]["short"])
+    links = "".join(
+        f'<a class="nav-lang" href="{(root + ("" if l == "ja" else l + "/") + canonical) or "./"}" hreflang="{l}" lang="{l}" translate="no" title="{label(l)[0]}">{label(l)[1]}</a>'
+        for l in langs if l != LANG
+    ).replace(' title="日本語"', "")
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{lang_url(l, canonical)}">' for l in langs)
+    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{lang_url("en" if "en" in langs else "ja", canonical)}">'
+    return links, alternates
+
+
 def page(*, title, description, prefix, body, canonical, og_image=None, extra_head="", nav_prefix=None):
     nav_prefix = prefix if nav_prefix is None else nav_prefix
     og = f'<meta property="og:image" content="{e(SITE + og_image)}">' if og_image else ""
     news_button, news_popover = news_ui(prefix)
+    lang_nav, alternates = lang_links(canonical, prefix)
     return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="{LANG}">
 <head>
 {GA_TAG}
 <meta charset="UTF-8">
@@ -92,12 +189,13 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
 <meta name="color-scheme" content="dark light">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
-<link rel="canonical" href="{e(SITE + canonical)}">
+<link rel="canonical" href="{e(lang_url(LANG, canonical))}">
+{alternates}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="tiritara.dev">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:url" content="{e(SITE + canonical)}">
+<meta property="og:url" content="{e(lang_url(LANG, canonical))}">
 {og}
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="{X_HANDLE}">
@@ -117,6 +215,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
       <a href="{nav_prefix}index.html#tools">ツール</a>
       {news_button}
       <a class="nav-x" href="{X_URL}" target="_blank" rel="noopener" aria-label="X（{X_HANDLE}）">{ICON_X}</a>
+      {lang_nav}
     </nav>
   </div>
 </header>
@@ -436,7 +535,7 @@ def build_index(projects, store):
         canonical="",
         og_image="tiritara_logo_t.png",
     )
-    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    write_page("index.html", html)
 
 
 def format_description(text):
@@ -558,6 +657,12 @@ def build_app(app, projects, store):
     if "ios" in s:
         links.append(f'<a href="{PRIVACY_IOS}" target="_blank" rel="noopener">iOS</a>')
     rows.append(("プライバシー", " · ".join(links)))
+    if LANG != "ja":
+        # ストアでは日本語の名前で出るアプリが多いので、探せるように元の名前も載せる
+        if JA_CHARS.search(app["name"]):
+            rows.insert(0, ("日本語での名前", f'<span translate="no" lang="ja">{e(app["name"])}</span>'))
+        if slug in I18N[LANG]["app_langs"]:
+            rows.insert(-1, ("アプリの表示言語", e(I18N[LANG]["app_langs"][slug])))
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
 
     shots = "\n".join(
@@ -638,9 +743,7 @@ def build_app(app, projects, store):
         og_image=s["icon"],
         extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + video_script(app, prefix),
     )
-    out = ROOT / "apps" / slug / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page(f"apps/{slug}/index.html", html)
 
 
 def contact_form(site):
@@ -688,6 +791,8 @@ def build_web(site, projects):
             f'<div class="store-buttons"><a class="web-cta" href="mailto:{CONTACT}?subject={e(site["name"])}%20について">導入について問い合わせる</a></div>'
             f'<p class="store-note">{e(site.get("note", ""))}</p>'
         )
+    if LANG != "ja" and slug in I18N[LANG]["web_notes"]:
+        cta += f'<p class="store-note">{e(I18N[LANG]["web_notes"][slug])}</p>'
     features = "".join(f"<li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in site["features"])
     rows = [("種類", e(site.get("kind", "Web サービス"))), ("技術", e(" / ".join(site["stack"])))]
     if site.get("url"):
@@ -771,9 +876,7 @@ def build_web(site, projects):
         og_image=site.get("image") or "tiritara_logo_t.png",
         extra_head=(f'<script src="{prefix}assets/contact-form.js?v={asset_version("assets/contact-form.js")}" defer></script>' if site.get("form") else "") + video_script(site, prefix),
     )
-    out = ROOT / "web" / slug / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page(f"web/{slug}/index.html", html)
 
 
 def build_contact():
@@ -817,8 +920,8 @@ def build_contact():
         <li>運営者：tiritara.dev</li>
         <li>メール：{mail}</li>
       </ul>
-      <h3>Contact (English)</h3>
-      <p>tiritara.dev is an independent developer of mobile apps and web services. For questions, bug reports or feedback, please email {mail}. Please include the app name and your device (Android / iPhone).</p>
+      <!--ja-only--><h3>Contact (English)</h3>
+      <p>tiritara.dev is an independent developer of mobile apps and web services. For questions, bug reports or feedback, please email {mail}. Please include the app name and your device (Android / iPhone).</p><!--/ja-only-->
     </article>
     <dl class="info">{info}</dl>
   </div>
@@ -835,8 +938,8 @@ def build_contact():
         <li>受け付けている内容：アプリの使い方・不具合、ニュースの要約や位置の誤り、出典の表示、掲載に関するご連絡（報道機関の方を含む）</li>
       </ul>
       <p>アプリ内では「設定 → お問い合わせ」から、このページとメールを開けます。</p>
-      <h3>Twirl the Earth News (English)</h3>
-      <p>A news aggregator app that shows world news on a 3D globe. Headlines and summaries are written by AI from multiple reports, and every story links to its original sources. Published and operated by tiritara.dev. For questions, bug reports, corrections to summaries or locations, source attribution, or publisher inquiries, please email <a href="mailto:{CONTACT}?subject=Twirl%20the%20Earth%20News">{CONTACT}</a>. In the app, open Settings → Contact us.</p>
+      <!--ja-only--><h3>Twirl the Earth News (English)</h3>
+      <p>A news aggregator app that shows world news on a 3D globe. Headlines and summaries are written by AI from multiple reports, and every story links to its original sources. Published and operated by tiritara.dev. For questions, bug reports, corrections to summaries or locations, source attribution, or publisher inquiries, please email <a href="mailto:{CONTACT}?subject=Twirl%20the%20Earth%20News">{CONTACT}</a>. In the app, open Settings → Contact us.</p><!--/ja-only-->
     </article>
   </div>
 </section>"""
@@ -848,9 +951,7 @@ def build_contact():
         canonical="contact/",
         og_image="tiritara_logo_t.png",
     )
-    out = ROOT / "contact" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page("contact/index.html", html)
 
 
 def build_about(projects):
@@ -894,8 +995,8 @@ def build_about(projects):
       <ul>{web_list}</ul>
       <h3>運営</h3>
       <p>tiritara.dev は、個人事業「vbapro」が運営するアプリ・Web サービスのブランドです。</p>
-      <h3>About us (English)</h3>
-      <p>tiritara.dev is the app and web service brand of vbapro, an independent software business based in Japan. We design, develop and operate mobile apps for Android and iOS, along with web services. For inquiries, please email {mail}.</p>
+      <!--ja-only--><h3>About us (English)</h3>
+      <p>tiritara.dev is the app and web service brand of vbapro, an independent software business based in Japan. We design, develop and operate mobile apps for Android and iOS, along with web services. For inquiries, please email {mail}.</p><!--/ja-only-->
     </article>
     <dl class="info">{info}</dl>
   </div>
@@ -908,15 +1009,13 @@ def build_about(projects):
         canonical="about/",
         og_image="tiritara_logo_t.png",
     )
-    out = ROOT / "about" / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page("about/index.html", html)
 
 
 def build_sitemap(projects):
     urls = ["", "about/", "contact/"] + [f"apps/{a['slug']}/" for a in projects["apps"]] + [f"web/{w['slug']}/" for w in projects["web"]]
     today = date.today().isoformat()
-    body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    body = "".join(f"  <url><loc>{lang_url(l, u)}</loc><lastmod>{today}</lastmod></url>\n" for l in ["ja", *I18N] for u in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
@@ -925,6 +1024,7 @@ def build_sitemap(projects):
 
 
 def main():
+    global LANG
     projects = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))
     store = json.loads((ROOT / "data/store.json").read_text(encoding="utf-8"))
     news_path = ROOT / "data/news.json"
@@ -938,6 +1038,25 @@ def main():
     NEWS[:] = projects["news"]
     STORE.update(store)
     WEB.update({w["slug"]: w for w in projects["web"]})
+    for f in sorted((ROOT / "data/i18n").glob("*.json")):
+        I18N[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    build_pages(projects, store)
+    # ほかの言語には、お知らせと問い合わせフォーム（日本の会社向け）は出さない
+    NEWS[:] = []
+    other = {**projects, "news": [], "web": [{k: v for k, v in w.items() if k != "form"} for w in projects["web"]]}
+    for lang in I18N:
+        LANG = lang
+        build_pages(other, store)
+    LANG = "ja"
+    build_sitemap(projects)
+    print("built", (3 + len(projects["apps"]) + len(projects["web"])) * (1 + len(I18N)), "pages")
+    for lang, texts in MISSING.items():
+        print(f"::warning::{lang}: 訳のない文が {len(texts)} 件あります（日本語のまま出しています）")
+        for t in texts:
+            print("  ", t)
+
+
+def build_pages(projects, store):
     build_index(projects, store)
     for app in projects["apps"]:
         build_app(app, projects, store)
@@ -945,8 +1064,6 @@ def main():
         build_web(site, projects)
     build_about(projects)
     build_contact()
-    build_sitemap(projects)
-    print("built", 3 + len(projects["apps"]) + len(projects["web"]), "pages")
 
 
 if __name__ == "__main__":
