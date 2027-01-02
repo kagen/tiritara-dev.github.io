@@ -1058,9 +1058,11 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
     .video-open:hover img, .video-open:hover .video-play { transform: none; }
 }
 
-/* 中国語のページは、中国語の字形で表示する */
+/* 中国語・韓国語のページは、その言語の字形で表示する */
 :root:lang(zh-Hans) { --font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
 :root:lang(zh-Hant) { --font: "Inter", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+
+:root:lang(ko) { --font: "Inter", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
 
 /* 言語の切り替え */
 .lang-menu { position: relative; }
