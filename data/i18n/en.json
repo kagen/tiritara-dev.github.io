@@ -1,6 +1,5 @@
 {
  "label": "English",
- "short": "EN",
  "app_langs": {
   "rokuyou-calendar": "Japanese only",
   "soundbtn": "Japanese only",
@@ -70,7 +69,8 @@
    "tiritara.dev（アプリ・Web サービスの開発者）へのお問い合わせ先。メール tiritara.dev@gmail.com。": "How to contact tiritara.dev, developer of apps and web services. Email: tiritara.dev@gmail.com.",
    "tiritara.dev について（About us）": "About tiritara.dev",
    "日本語での名前": "Japanese name",
-   "アプリの表示言語": "App language"
+   "アプリの表示言語": "App language",
+   "言語 / Language": "Language"
   },
   "top": {
    "tiritara.dev — Android・iOS アプリと Web サービスの個人開発": "tiritara.dev — Indie Android & iOS apps and web services",

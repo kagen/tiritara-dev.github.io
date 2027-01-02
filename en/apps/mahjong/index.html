@@ -18,6 +18,8 @@
 <link rel="canonical" href="https://tiritara-dev.github.io/en/apps/mahjong/">
 <link rel="alternate" hreflang="ja" href="https://tiritara-dev.github.io/apps/mahjong/">
 <link rel="alternate" hreflang="en" href="https://tiritara-dev.github.io/en/apps/mahjong/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tiritara-dev.github.io/zh-Hans/apps/mahjong/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tiritara-dev.github.io/zh-Hant/apps/mahjong/">
 <link rel="alternate" hreflang="x-default" href="https://tiritara-dev.github.io/en/apps/mahjong/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="tiritara.dev">
@@ -32,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../../assets/site.css?v=b4be64c0">
+<link rel="stylesheet" href="../../../assets/site.css?v=5c580a52">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Ron! My Mahjong Parlor", "description": "Four-player riichi mahjong you can play one-handed in portrait", "applicationCategory": "Mahjong", "operatingSystem": "Android / iOS", "image": "https://tiritara-dev.github.io/assets/apps/mahjong/icon.webp", "author": {"@type": "Organization", "name": "tiritara.dev", "url": "https://tiritara-dev.github.io/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "sameAs": ["https://play.google.com/store/apps/details?id=com.tiritara.mahjong", "https://apps.apple.com/jp/app/%E3%83%AD%E3%83%B3-%E4%BF%BA%E9%9B%80%E8%8D%98/id6834650728"]}</script><script src="../../../assets/video.js?v=b6cea57c" defer></script>
 </head>
 <body>
@@ -45,7 +47,7 @@
       <a href="../../index.html#tools">Tools</a>
       
       <a class="nav-x" href="https://x.com/tiritara_dev" target="_blank" rel="noopener" aria-label="X（@tiritara_dev）"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z"/></svg></a>
-      <a class="nav-lang" href="../../../apps/mahjong/" hreflang="ja" lang="ja" translate="no">日本語</a>
+      <details class="lang-menu"><summary aria-label="Language"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></summary><div class="lang-list"><a href="../../../apps/mahjong/" hreflang="ja" lang="ja" translate="no">日本語</a><a href="../../../en/apps/mahjong/" hreflang="en" lang="en" translate="no" aria-current="true">English</a><a href="../../../zh-Hans/apps/mahjong/" hreflang="zh-Hans" lang="zh-Hans" translate="no">简体中文</a><a href="../../../zh-Hant/apps/mahjong/" hreflang="zh-Hant" lang="zh-Hant" translate="no">繁體中文</a></div></details>
     </nav>
   </div>
 </header>
@@ -154,5 +156,6 @@
   </div>
 </footer>
 
+<script>document.addEventListener("click",function(ev){var m=document.querySelector(".lang-menu[open]");if(m&&!m.contains(ev.target))m.open=false});document.addEventListener("keydown",function(ev){var m=document.querySelector(".lang-menu[open]");if(m&&ev.key==="Escape"){m.open=false;m.querySelector("summary").focus()}});</script>
 </body>
 </html>

@@ -124,6 +124,8 @@ def localize_tag(tag):
         url = re.sub(r"(mailto:[^?]+\?subject=)(.+)", lambda s: s.group(1) + quote(tr(re.sub(r" について$", "", unquote(s.group(2))))), url)
         return f'{name}="{url}"'
 
+    if ' translate="no"' in tag:
+        return tag
     tag = re.sub(r'\b(alt|aria-label|content|data-title|title)="([^"]*)"', text_attr, tag)
     return tag if " hreflang=" in tag else re.sub(r'\b(href|src|srcset)="([^"]*)"', link_attr, tag)
 
@@ -165,11 +167,13 @@ def lang_links(canonical, prefix):
     if len(langs) == 1:
         return "", ""
     root = prefix if LANG == "ja" else prefix + "../"
-    label = lambda l: ("日本語", "日本語") if l == "ja" else (I18N[l]["label"], I18N[l]["short"])
-    links = "".join(
-        f'<a class="nav-lang" href="{(root + ("" if l == "ja" else l + "/") + canonical) or "./"}" hreflang="{l}" lang="{l}" translate="no" title="{label(l)[0]}">{label(l)[1]}</a>'
-        for l in langs if l != LANG
-    ).replace(' title="日本語"', "")
+    labels = {"ja": "日本語", **{l: I18N[l]["label"] for l in I18N}}
+    items = "".join(
+        f'<a href="{(root + ("" if l == "ja" else l + "/") + canonical) or "./"}" hreflang="{l}" lang="{l}" translate="no"{" aria-current=" + chr(34) + "true" + chr(34) if l == LANG else ""}>{labels[l]}</a>'
+        for l in langs
+    )
+    icon = ICON_GLOBE.replace("<svg", '<svg width="18" height="18"', 1)
+    links = f'<details class="lang-menu"><summary aria-label="言語 / Language">{icon}</summary><div class="lang-list">{items}</div></details>'
     alternates = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{lang_url(l, canonical)}">' for l in langs)
     alternates += f'\n<link rel="alternate" hreflang="x-default" href="{lang_url("en" if "en" in langs else "ja", canonical)}">'
     return links, alternates
@@ -237,6 +241,7 @@ def page(*, title, description, prefix, body, canonical, og_image=None, extra_he
   </div>
 </footer>
 {news_popover}
+<script>document.addEventListener("click",function(ev){{var m=document.querySelector(".lang-menu[open]");if(m&&!m.contains(ev.target))m.open=false}});document.addEventListener("keydown",function(ev){{var m=document.querySelector(".lang-menu[open]");if(m&&ev.key==="Escape"){{m.open=false;m.querySelector("summary").focus()}}}});</script>
 </body>
 </html>
 """
@@ -662,7 +667,7 @@ def build_app(app, projects, store):
         if JA_CHARS.search(app["name"]):
             rows.insert(0, ("日本語での名前", f'<span translate="no" lang="ja">{e(app["name"])}</span>'))
         if slug in I18N[LANG]["app_langs"]:
-            rows.insert(-1, ("アプリの表示言語", e(I18N[LANG]["app_langs"][slug])))
+            rows.insert(-1, ("アプリの表示言語", f'<span translate="no">{e(I18N[LANG]["app_langs"][slug])}</span>'))
     info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
 
     shots = "\n".join(
@@ -792,7 +797,7 @@ def build_web(site, projects):
             f'<p class="store-note">{e(site.get("note", ""))}</p>'
         )
     if LANG != "ja" and slug in I18N[LANG]["web_notes"]:
-        cta += f'<p class="store-note">{e(I18N[LANG]["web_notes"][slug])}</p>'
+        cta += f'<p class="store-note" translate="no">{e(I18N[LANG]["web_notes"][slug])}</p>'
     features = "".join(f"<li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in site["features"])
     rows = [("種類", e(site.get("kind", "Web サービス"))), ("技術", e(" / ".join(site["stack"])))]
     if site.get("url"):
