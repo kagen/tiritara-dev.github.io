@@ -1057,3 +1057,14 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
 @media (prefers-reduced-motion: reduce) {
     .video-open:hover img, .video-open:hover .video-play { transform: none; }
 }
+
+/* 言語の切り替え */
+.nav .nav-lang { display: inline-flex; align-items: center; font-weight: 600; }
+@media (max-width: 420px) {
+    .site-header .wrap { padding: 0 12px; }
+    .nav a, .nav-news { padding: 8px 4px; }
+}
+@media (max-width: 370px) {
+    .nav a, .nav-news { padding: 8px 3px; font-size: 12px; }
+    .brand { font-size: 13px; gap: 4px; }
+}
