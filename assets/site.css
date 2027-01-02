@@ -1058,13 +1058,23 @@ body.fly-on .app-grid:not(.icons-landed) .app-icon.fly-target { visibility: hidd
     .video-open:hover img, .video-open:hover .video-play { transform: none; }
 }
 
+/* 中国語のページは、中国語の字形で表示する */
+:root:lang(zh-Hans) { --font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif; }
+:root:lang(zh-Hant) { --font: "Inter", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+
 /* 言語の切り替え */
-.nav .nav-lang { display: inline-flex; align-items: center; font-weight: 600; }
+.lang-menu { position: relative; }
+.lang-menu summary { display: inline-flex; align-items: center; height: 100%; padding: 8px 12px; border-radius: 999px; color: var(--muted); cursor: pointer; list-style: none; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { color: var(--text); background: var(--chip); }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 140px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 12px 32px rgba(0, 0, 0, .28); }
+.nav .lang-list a { display: block; padding: 10px 14px; border-radius: 9px; font-size: 14px; }
+.lang-list a[aria-current] { color: var(--text); font-weight: 700; }
 @media (max-width: 420px) {
     .site-header .wrap { padding: 0 12px; }
-    .nav a, .nav-news { padding: 8px 4px; }
+    .nav a, .nav-news, .lang-menu summary { padding: 8px 4px; }
 }
 @media (max-width: 370px) {
-    .nav a, .nav-news { padding: 8px 3px; font-size: 12px; }
+    .nav a, .nav-news, .lang-menu summary { padding: 8px 3px; font-size: 12px; }
     .brand { font-size: 13px; gap: 4px; }
 }
