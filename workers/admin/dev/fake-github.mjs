@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const root = new URL("../../../", import.meta.url);
-const files = Object.fromEntries(["data/news.json", "data/projects.json"].map((p) => [p, readFileSync(new URL(p, root))]));
+const files = Object.fromEntries(["data/news.json", "data/projects.json", "data/untranslated.json"].map((p) => [p, readFileSync(new URL(p, root))]));
 const sha = (b) => createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex");
 
 createServer(async (req, res) => {

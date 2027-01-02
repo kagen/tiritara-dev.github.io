@@ -61,6 +61,19 @@ async function load() {
   const opts = (list, kind) => list.map((a) => `<option value="${kind}:${esc(a.slug)}">${esc(a.name)}</option>`).join("");
   form.target.innerHTML = `<option value="">なし</option><optgroup label="アプリ">${opts(data.apps, "app")}</optgroup><optgroup label="Web サービス">${opts(data.web, "web")}</optgroup>`;
   draw();
+  drawMissing(data.untranslated);
+}
+
+const LANGS = { en: "英語", ko: "韓国語", "zh-Hans": "中国語（簡体字）", "zh-Hant": "中国語（繁体字）" };
+
+function drawMissing(list) {
+  const some = Boolean(list?.length);
+  $("missing").hidden = !some;
+  $("missing-none").hidden = some;
+  $("missing-none").textContent = list ? "外国語のページ：訳のない文はありません。" : "外国語のページ：訳の状況を確認できませんでした。お知らせは出せます。";
+  if (!some) return;
+  $("missing").querySelector("summary").textContent = `訳のない文が ${list.length} 件あります`;
+  $("missing").querySelector("ul").innerHTML = list.map(({ text, langs }) => `<li>${esc(text)}<span>${esc(langs.map((l) => LANGS[l] || l).join("・"))}</span></li>`).join("");
 }
 
 function draw() {
