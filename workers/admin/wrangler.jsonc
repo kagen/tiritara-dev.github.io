@@ -1,0 +1,17 @@
+{
+  // お知らせの投稿ページ（管理者専用）。Cloudflare Access でログインした人だけが開ける
+  // GITHUB_TOKEN・ACCESS_TEAM・ACCESS_AUD・ADMIN_EMAIL は wrangler secret で登録する（リポジトリには書かない）
+  "name": "tiritara-admin",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.mjs"], "fallthrough": false }],
+  "vars": {
+    "GITHUB_API": "https://api.github.com",
+    "REPO": "tiritara-dev/tiritara-dev.github.io",
+    "BRANCH": "main",
+    "SITE": "https://tiritara-dev.github.io/"
+  },
+  "observability": { "enabled": true }
+}

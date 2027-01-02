@@ -1,0 +1,9 @@
+{
+  "name": "tiritara-admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node dev/fake-github.mjs & npx --yes wrangler dev --port 8787 --var DEV:1 GITHUB_API:http://127.0.0.1:8788 GITHUB_TOKEN:dev; kill $!"
+  }
+}

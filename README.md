@@ -33,6 +33,14 @@ python3 tools/build.py              # ページを生成する
 
 言語を足すときは、同じ形の JSON を置くだけで、ページと言語メニューに加わります。
 
+## お知らせの投稿ページ（管理者専用）
+
+`workers/admin/` は、スマホからお知らせを出すためのページです（Cloudflare Workers）。`data/news.json` を GitHub 上で書き換えると、下の GitHub Actions がページを作り直します。Worker の名前は `tiritara-admin` で、許可したアドレスでログインした人だけが開けます。予約中のお知らせはホームページには出ませんが、`data/news.json` と変更履歴では誰でも読めます。
+
+手元で試すときは `cd workers/admin && npm run dev` で http://localhost:8787 を開きます。GitHub の代わりに `data/` の写しを使うので、本物のお知らせは変わりません。確認は `npm test`。
+
+直したら `npx wrangler deploy` で公開します。動かすには、Cloudflare Access の設定と、`wrangler secret put` での `GITHUB_TOKEN`（`tiritara-dev` のアカウントで作る。このリポジトリの Contents だけ書き込み可。共同編集者のアカウントの鍵では書き込めない）・`ACCESS_TEAM`・`ACCESS_AUD`・`ADMIN_EMAIL`（カンマ区切りで複数可）の登録が要ります。ログイン関係の3つのどれかが欠けていると、誰も開けません。鍵の期限が切れたら、作り直して登録し直します。
+
 ## お知らせ・キャンペーンの更新
 
 `data/news.json` を GitHub の画面（ブラウザやスマホアプリ）で編集して main に保存すると、GitHub Actions（`.github/workflows/build.yml`）がページを作り直して公開します。数分で反映されます。
