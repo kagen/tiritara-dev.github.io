@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>お知らせ投稿</title>
+<meta name="apple-mobile-web-app-title" content="お知らせ投稿">
+<link rel="icon" href="__SITE__tiritara_logo_t.png">
+<link rel="apple-touch-icon" href="__SITE__tiritara_logo_t.png">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="stylesheet" href="__SITE__assets/site.css">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.client.mjs"></script>
+</head>
+<body>
+<header class="bar">
+  <button type="button" id="back" class="plain" hidden>← 戻る</button>
+  <h1 id="heading" tabindex="-1">お知らせ投稿</h1>
+  <span id="dev" class="tag" hidden>試作</span>
+</header>
+<main>
+  <p id="message" class="message" role="status" hidden></p>
+
+  <section id="list-view">
+    <button type="button" id="new" class="primary" disabled>＋ 新しいお知らせを書く</button>
+    <ul id="items" class="items"><li class="hint">読み込んでいます…</li></ul>
+  </section>
+
+  <form id="form-view" novalidate hidden>
+    <fieldset class="kinds">
+      <legend>種類</legend>
+      <label><input type="radio" name="type" value="info" checked><span>お知らせ</span></label>
+      <label><input type="radio" name="type" value="campaign"><span>キャンペーン</span></label>
+    </fieldset>
+    <label class="field">対象（アイコンが付きます）<select name="target"></select></label>
+    <label class="field">タイトル<textarea name="title" rows="2" data-max="80"></textarea></label>
+    <label class="field">本文<textarea name="text" rows="6" data-max="400"></textarea></label>
+    <div class="campaign" hidden>
+      <label class="field">参加方法（1行に1つ。なくても可）<textarea name="steps" rows="4"></textarea></label>
+      <label class="field">注意書き（なくても可）<textarea name="note" rows="3" data-max="200"></textarea></label>
+    </div>
+    <details id="more">
+      <summary>リンク・動画・期間を付ける</summary>
+      <label class="field">リンク<input name="link" type="url" inputmode="url" placeholder="https://" autocapitalize="off"></label>
+      <label class="field">リンクのボタンの文字<input name="link_label" placeholder="詳しく見る" data-max="30"></label>
+      <label class="field">動画<input name="video" type="url" inputmode="url" placeholder="https://youtu.be/…" autocapitalize="off"></label>
+      <label class="field">X のポスト<input name="x" type="url" inputmode="url" placeholder="https://x.com/…" autocapitalize="off"></label>
+      <div class="dates">
+        <label class="field">開始日<input name="start" type="date"></label>
+        <label class="field">終了日<input name="until" type="date"></label>
+      </div>
+      <p class="hint">開始日を先の日付にすると、その日から出ます。終了日を過ぎると、自動で「終了しました」になります。</p>
+    </details>
+    <button type="submit" class="primary">見た目を確認する</button>
+  </form>
+
+  <section id="preview-view" hidden>
+    <p class="hint" id="preview-note"></p>
+    <div id="card"></div>
+    <button type="button" id="publish" class="primary">公開する</button>
+    <button type="button" id="fix" class="plain wide">書き直す</button>
+  </section>
+</main>
+<dialog id="ask">
+  <p id="ask-text"></p>
+  <form method="dialog"><button value="no" class="plain" autofocus>やめる</button><button value="yes" class="danger" id="ask-yes"></button></form>
+</dialog>
+</body>
+</html>
