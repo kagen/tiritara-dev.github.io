@@ -1,5 +1,13 @@
 [
   {
+    "date": "2027-12-31",
+    "start": "2027-12-31",
+    "type": "info",
+    "app": "globenews",
+    "title": "テスト",
+    "text": "テストテスト"
+  },
+  {
     "date": "2026-12-24",
     "type": "info",
     "app": "shinen",
