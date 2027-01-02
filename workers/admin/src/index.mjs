@@ -4,7 +4,7 @@ import STYLE from "./style.css";
 import APP from "./app.client.mjs";
 import CARD from "./card.client.mjs";
 import { signedIn } from "./access.mjs";
-import { apply, clean, stringify } from "./news.mjs";
+import { apply, byText, clean, stringify } from "./news.mjs";
 
 const FILES = {
   "/": [PAGE, "text/html"],
@@ -58,6 +58,16 @@ async function load(env) {
     apps: projects.data.apps.map((a) => ({ slug: a.slug, name: a.name, icon: `assets/apps/${a.slug}/icon.webp` })),
     web: projects.data.web.map((w) => ({ slug: w.slug, name: w.name, icon: w.icon || "" })),
   };
+}
+
+// 訳のない文（tools/build.py が書き出す）。読めなくても、お知らせは出せるようにする
+async function untranslated(env) {
+  try {
+    return byText((await read(env, "data/untranslated.json")).data);
+  } catch (err) {
+    console.error("untranslated", err.message);
+    return null;
+  }
 }
 
 const VERB = { add: "追加", update: "更新", delete: "削除" };
@@ -116,7 +126,10 @@ export default {
             { headers: { ...headers, "Content-Type": "application/manifest+json" } },
           );
         }
-        if (url.pathname === "/api/news") return reply(200, { ...(await load(env)), site: env.SITE, dev });
+        if (url.pathname === "/api/news") {
+          const [data, missing] = await Promise.all([load(env), untranslated(env)]);
+          return reply(200, { ...data, untranslated: missing, site: env.SITE, dev });
+        }
       }
       if (request.method === "POST" && url.pathname === "/api/news") {
         // ほかのサイトから勝手に送らせない

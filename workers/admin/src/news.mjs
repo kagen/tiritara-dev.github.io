@@ -67,3 +67,10 @@ export function apply(list, { action, index, item }) {
 // 今までと同じ見た目（字下げ2、steps は1行）で書き出す
 export const stringify = (list) =>
   JSON.stringify(list, null, 2).replace(/"steps": \[\n([\s\S]*?)\n\s*\]/g, (_, b) => `"steps": [${b.split("\n").map((x) => x.trim()).join(" ")}]`) + "\n";
+
+// { 言語: [文] } を、文ごとに「どの言語の訳がないか」へまとめる
+export function byText(missing) {
+  const texts = new Map();
+  for (const [lang, list] of Object.entries(missing)) for (const t of list) texts.set(t, [...(texts.get(t) || []), lang]);
+  return [...texts].map(([text, langs]) => ({ text, langs }));
+}

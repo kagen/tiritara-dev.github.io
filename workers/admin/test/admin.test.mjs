@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { apply, clean, stringify } from "../src/news.mjs";
+import { apply, byText, clean, stringify } from "../src/news.mjs";
 import { card } from "../src/card.client.mjs";
 import { signedIn } from "../src/access.mjs";
 
@@ -31,6 +31,10 @@ test("間違いを見つける", () => {
   assert.deepEqual(bad({ start: "2027-02-30" }), ["start"]);
   assert.deepEqual(bad({ start: "2027-02-03", until: "2027-02-01" }), ["until"]);
   assert.deepEqual(bad({ steps: Array(7).fill("a") }), ["steps"]);
+});
+test("訳のない文を、文ごとにまとめる", () => {
+  assert.deepEqual(byText({ en: ["あ", "い"], ko: ["い"], "zh-Hans": [] }), [{ text: "あ", langs: ["en"] }, { text: "い", langs: ["en", "ko"] }]);
+  assert.deepEqual(byText({ en: [], ko: [] }), []);
 });
 test("追加・更新・削除", () => {
   const l = [{ title: "a" }, { title: "b" }];

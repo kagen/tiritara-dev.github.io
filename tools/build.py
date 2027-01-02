@@ -1055,6 +1055,9 @@ def main():
     LANG = "ja"
     build_sitemap(projects)
     print("built", (3 + len(projects["apps"]) + len(projects["web"])) * (1 + len(I18N)), "pages")
+    # 投稿ページ（workers/admin）が、訳のない文の一覧を出すのに使う
+    missing = {lang: list(MISSING.get(lang, {})) for lang in I18N}
+    (ROOT / "data/untranslated.json").write_text(json.dumps(missing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for lang, texts in MISSING.items():
         print(f"::warning::{lang}: 訳のない文が {len(texts)} 件あります（日本語のまま出しています）")
         for t in texts:
